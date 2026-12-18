@@ -196,9 +196,8 @@
       "publisher": "Illinois General Assembly",
       "title": "Find My Legislator",
       "year": "Live",
-      "url": null,
-      "checked": null,
-      "needed": "Link (step 16)."
+      "url": "https://ilga.gov/members/FindMyLegislator",
+      "checked": "2026-12-18"
     },
     {
       "id": "shortfall-map",

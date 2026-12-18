@@ -190,6 +190,41 @@ details.more summary{font-weight:700;cursor:pointer;min-height:44px;display:flex
 .gapfig .il-sub{font-size:22px}
 .show-formula .gap-labels-gap,.show-gap .gap-labels-formula{opacity:0}
 
+/* ---------- step 15: district map */
+.js .districts{display:grid;gap:20px 32px;margin-top:16px}
+@media (min-width:900px){.js .districts{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.maps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}
+.map{margin:0}
+.map svg{width:100%;height:auto;display:block}
+.map-state svg{max-height:70vh}
+.map figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.map-inset svg{border:1.5px solid var(--rule);border-radius:8px;background:var(--surface)}
+.district-shape{fill:var(--surface);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round;cursor:pointer;vector-effect:non-scaling-stroke;outline:none}
+.district-shape.hl,.district-shape:focus-visible{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.district-shape.sel{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.inset-box{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-name{font-weight:800;font-size:18px;min-height:28px;margin:8px 0}
+.finder label{display:block;font-weight:700;margin-bottom:6px}
+.finder input{width:100%;min-height:44px;font:16px var(--font);padding:0 12px;border:1.5px solid var(--ink);border-radius:8px}
+.finder-list{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.finder-list button{display:block;width:100%;text-align:left;min-height:44px;padding:0 12px;font:15px var(--font);background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;color:var(--ink)}
+.finder-list button:hover,.finder-list button[aria-pressed="true"]{background:var(--accent-soft)}
+.district-panel{background:var(--ground);border-radius:12px;padding:16px}
+.district-panel h3{font-size:22px;margin:0 0 4px}
+.district-no{font-size:13px;font-weight:700;color:var(--muted);margin:0}
+.district-total{font-size:18px;margin:4px 0}
+.district h4{font-size:16px;margin:16px 0 4px}
+.mini-grid{--cols:10;--rows:10;position:relative;aspect-ratio:1;width:min(100%,280px);margin:12px 0}
+.district .figures .sw{display:inline-grid;vertical-align:middle;width:20px;height:20px;margin-right:4px}
+.district .figures .sw svg{width:14px;height:14px}
+.district .figures tr.total th,.district .figures tr.total td{font-weight:800}
+.spark{width:160px;height:40px;display:block}
+.spark polyline{fill:none;stroke:var(--ink);stroke-width:2}
+.note{font-size:13px;color:var(--muted)}
+.share{margin:8px 0 0;font-size:14px}
+.cta{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 22px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;border-radius:8px;text-decoration:none}
+.cta:hover{background:#8E0E18;color:#fff}
+
 /* ---------- the detail panel */
 dialog.detail{border:1px solid var(--rule);border-radius:12px;padding:0;background:var(--surface);color:var(--ink);
   width:min(420px,calc(100vw - 32px));max-height:82vh;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}
