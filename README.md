@@ -29,6 +29,7 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `data/raw/` | The original ICCB spreadsheets and the Technical Appendix PDF |
 | `scripts/build-data.py` | Rebuilds the CSV files from `data/raw/` |
 | `scripts/check-data.py` | Checks the data files and `sources.json` |
+| `TESTING.md` | Test results, and the checks to run on real phones and screen readers |
 | `scripts/illinois-outline.py` | Builds the Illinois outline used in the opening and the state icon |
 | `scripts/geo.py` | Rebuilds `data/districts-geo.json` from US Census county shapes |
 

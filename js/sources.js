@@ -36,7 +36,7 @@
 
       // Figures, in step order
       list.appendChild(el("h3", null, "Every figure"));
-      var wrap = el("div", { class: "table-scroll" });
+      var wrap = el("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": "Every figure, scrollable table" });
       var table = el("table", { class: "figures" });
       var head = el("tr");
       ["Step", "Figure", "Value", "Year", "Source"].forEach(function (h) { head.appendChild(el("th", { scope: "col" }, h)); });

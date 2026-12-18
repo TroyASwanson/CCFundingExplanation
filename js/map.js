@@ -60,7 +60,7 @@
     return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><polyline points="' + pts + '"/></svg>';
   }
 
-  function panelFor(id, d) {
+  function panelFor(id, d, hl) {
     var r = d.revenue[id], g = d.grants[id], t = d.tuition[id], e = d.fte[id], names = d.names[id];
     var total = num(r.total);
     var amounts = GROUPS.map(function (gr) { return [gr[0], gr[2](r)]; });
@@ -85,18 +85,18 @@
     html += "</tbody></table>";
     if (num(r.fees) < 0) html += '<p class="note">ICCB reports negative fees for this district, so tuition and fees are counted together.</p>';
 
-    html += "<h4>State grants by type, FY2025</h4><table class=\"figures\"><tbody>";
+    html += "<" + hl + ">State grants by type, FY2025</" + hl + "><table class=\"figures\"><tbody>";
     GRANTS.forEach(function (k) {
       if (num(g[k[0]]) > 0) html += '<tr><th scope="row">' + k[1] + '</th><td class="num">' + millions(num(g[k[0]])) + "</td></tr>";
     });
     html += '<tr class="total"><th scope="row">Total</th><td class="num">' + millions(num(g.total)) + "</td></tr></tbody></table>";
 
-    html += "<h4>Tuition and fees</h4><p><b>$" + num(t.tuition_and_fees_per_credit_hour).toFixed(2).replace(/\.00$/, "") + "</b> per credit hour in FY2025. The average across districts is $" + num(d.tuitionAvg).toFixed(2) + ".</p>";
+    html += "<" + hl + ">Tuition and fees</" + hl + "><p><b>$" + num(t.tuition_and_fees_per_credit_hour).toFixed(2).replace(/\.00$/, "") + "</b> per credit hour in FY2025. The average across districts is $" + num(d.tuitionAvg).toFixed(2) + ".</p>";
 
     var years = Object.keys(e).filter(function (k) { return /^fy\d{4}$/.test(k); });
     var first = num(e[years[0]]), last = num(e[years[years.length - 1]]);
     var change = (last / first - 1) * 100;
-    html += "<h4>Full-time-equivalent students</h4><p>" + Math.round(first).toLocaleString("en-US") + " in FY" + years[0].slice(2) +
+    html += "<" + hl + ">Full-time-equivalent students</" + hl + "><p>" + Math.round(first).toLocaleString("en-US") + " in FY" + years[0].slice(2) +
       ", " + Math.round(last).toLocaleString("en-US") + " in FY" + years[years.length - 1].slice(2) +
       " (" + (change >= 0 ? "up " : "down ") + Math.abs(change).toFixed(0) + "%).</p>" +
       sparkline(years.map(function (y) { return num(e[y]); }));
@@ -159,7 +159,7 @@
       mark(id, "sel");
       hover(null);
       var title = d.names[id].college_name;
-      var content = panelFor(id, d);
+      var content = panelFor(id, d, PHONE.matches ? "h3" : "h4");
       if (history.replaceState) history.replaceState(null, "", "#district-" + id);
       finderItems.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === id); });
       if (PHONE.matches && window.Panels) {

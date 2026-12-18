@@ -107,7 +107,8 @@ ul.source-list li{margin:0 0 8px}
 
 .legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600}
 .legend li{display:flex;align-items:center;gap:6px;transition:opacity .4s}
-.legend li.dim{opacity:.45}
+.legend li.dim{color:var(--muted)}
+.legend li.dim .sw{opacity:.45}
 .legend b{font-weight:800}
 .sw{width:22px;height:22px;flex:none;border-radius:5px;display:grid;place-items:center;background:var(--sq)}
 .sw svg{width:16px;height:16px;fill:var(--ink)}
@@ -200,7 +201,8 @@ details.more summary{font-weight:700;cursor:pointer;min-height:44px;display:flex
 .map figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
 .map-inset svg{border:1.5px solid var(--rule);border-radius:8px;background:var(--surface)}
 .district-shape{fill:var(--surface);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round;cursor:pointer;vector-effect:non-scaling-stroke;outline:none}
-.district-shape.hl,.district-shape:focus-visible{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.district-shape.hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.district-shape:focus-visible{fill:var(--accent-soft);stroke:var(--ink);stroke-width:3.5}
 .district-shape.sel{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
 .inset-box{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;vector-effect:non-scaling-stroke;pointer-events:none}
 .map-name{font-weight:800;font-size:18px;min-height:28px;margin:8px 0}
@@ -213,7 +215,7 @@ details.more summary{font-weight:700;cursor:pointer;min-height:44px;display:flex
 .district-panel h3{font-size:22px;margin:0 0 4px}
 .district-no{font-size:13px;font-weight:700;color:var(--muted);margin:0}
 .district-total{font-size:18px;margin:4px 0}
-.district h4{font-size:16px;margin:16px 0 4px}
+.district h3,.district h4{font-size:16px;margin:16px 0 4px}
 .mini-grid{--cols:10;--rows:10;position:relative;aspect-ratio:1;width:min(100%,280px);margin:12px 0}
 .district .figures .sw{display:inline-grid;vertical-align:middle;width:20px;height:20px;margin-right:4px}
 .district .figures .sw svg{width:14px;height:14px}
