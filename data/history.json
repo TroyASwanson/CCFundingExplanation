@@ -6,13 +6,36 @@
     "where": "Figure 5, p. 10",
     "verified": false,
     "years": {
-      "2002": { "state": 27, "tuition_and_fees": 31, "local_property_taxes": 42 },
-      "2019": { "state": 14, "tuition_and_fees": 40, "local_property_taxes": 45 }
+      "2002": {
+        "state": 27,
+        "tuition_and_fees": 31,
+        "local_property_taxes": 42
+      },
+      "2019": {
+        "state": 14,
+        "tuition_and_fees": 40,
+        "local_property_taxes": 45
+      }
+    },
+    "ibhe_exact": {
+      "source": "ibhe-2021",
+      "where": "p. 23",
+      "2002": {
+        "state": 27.4,
+        "tuition_and_fees": 30.6,
+        "local_property_taxes": 42
+      },
+      "2019": {
+        "state": 14.4,
+        "tuition_and_fees": 40.4,
+        "local_property_taxes": 45.2
+      },
+      "wording": "shares of community college costs"
     }
   },
   "state_appropriations_inflation_adjusted": {
     "source": "partnership-2024",
-    "where": "p. 11",
+    "where": "p. 13 (the 23% is on p. 4)",
     "verified": false,
     "dollars": "2023 dollars",
     "fy2004": 469000000,

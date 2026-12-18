@@ -136,60 +136,63 @@
     {
       "id": "partnership-2024",
       "publisher": "Partnership for College Completion",
-      "title": "Exploring Equitable Funding",
+      "title": "Advancing Adequacy-Based Funding for Community Colleges in Illinois",
       "year": "2024",
-      "url": null,
+      "url": "https://partnershipfcc.org/wp-content/uploads/2024/08/PCC_ExploringEquitableReport_v5.pdf",
       "site_file": "data/history.json",
-      "checked": null,
-      "needed": "Link and page check. Not yet verified against the report."
+      "checked": "2026-12-18",
+      "page": "https://partnershipfcc.org/publications/advancing-adequacy/",
+      "note": "Published September 18, 2024. The PDF file name still says 'Exploring Equitable Report', an earlier working title.",
+      "needed": "Final check against the report before launch."
     },
     {
       "id": "ibhe-2021",
       "publisher": "Illinois Board of Higher Education",
-      "title": "2021 report cited by the Partnership for the 2002 and 2019 revenue shares (p. 23)",
+      "title": "A Thriving Illinois: Higher Education Paths to Equity, Sustainability, and Growth",
       "year": "2021",
-      "url": null,
+      "url": "https://ibhestrategicplan.ibhe.org/pdf/A_Thriving_Illinois_06-15-21.pdf",
       "site_file": "data/history.json",
-      "checked": null,
-      "needed": "Exact title and link. The plan says to check this report directly before launch."
+      "checked": "2026-12-18",
+      "note": "Printed p. 23 gives FY2002 shares of 27.4% state, 30.6% tuition and fees, 42% property taxes, and FY2019 shares of 14.4%, 40.4% and 45.2%. IBHE calls these shares of community college costs. The Partnership's Figure 5 rounds them. A copy is also at https://provost.illinoisstate.edu/downloads/planning/A_Thriving_Illinois_06-15-21.pdf",
+      "needed": "Final check against the report before launch."
     },
     {
       "id": "grapevine-fy2002",
       "publisher": "Grapevine, Illinois State University",
-      "title": "FY 2002 state appropriations for higher education",
+      "title": "State Tax Appropriations for Higher Education, FY02 and FY03 (Palmer and Gillilan)",
       "year": "FY2002",
-      "url": null,
+      "url": "https://education-v3.webdev.illinoisstate.edu/downloads/grapevine/historical/Appropriations%202001-02.pdf",
       "site_file": "data/history.json",
-      "checked": null,
-      "needed": "Link and check of Appendix A."
+      "checked": "2026-12-18",
+      "note": "Appendix A, Illinois (pp. 39-40), in thousands: subtotal community colleges 409,066; state aid to community colleges 406,358.",
+      "needed": "Final check against the report before launch."
     },
     {
       "id": "civic-federation-cc-finances",
       "publisher": "Civic Federation",
       "title": "An Examination of the Finances of Illinois Community Colleges",
-      "year": null,
-      "url": null,
+      "year": "2018",
+      "url": "https://civicfed.org/civic-federation/blog/examination-finances-illinois-community-colleges",
       "site_file": "data/history.json",
-      "checked": null,
-      "needed": "Year, link and page."
+      "checked": "2026-12-18",
+      "note": "Blog post of August 24, 2018: City Colleges equalization fell from more than $16 million in FY2002 to $50,000 in FY2005 and $0 after.",
+      "needed": "Final check against the report before launch."
     },
     {
       "id": "idor-ptell",
       "publisher": "Illinois Department of Revenue",
-      "title": "Property Tax Extension Limitation Law (PTELL) guide",
-      "year": null,
-      "url": null,
-      "checked": null,
-      "needed": "Link."
+      "title": "Property Tax Extension Limitation Law (PTELL)",
+      "year": "Live",
+      "url": "https://tax.illinois.gov/localgovernments/property/ptell.html",
+      "checked": "2026-12-18"
     },
     {
       "id": "idor-cpprt",
       "publisher": "Illinois Department of Revenue",
       "title": "Personal Property Replacement Tax",
-      "year": null,
-      "url": null,
-      "checked": null,
-      "needed": "Link."
+      "year": "Live",
+      "url": "https://tax.illinois.gov/localgovernments/personal-property-replacement-tax.html",
+      "checked": "2026-12-18"
     },
     {
       "id": "ilga-find-my-legislator",
@@ -1142,7 +1145,7 @@
       "unit": "dollars",
       "source": "partnership-2024",
       "year": "FY2004 and FY2023",
-      "where": "p. 11"
+      "where": "p. 13 (the 23% is on p. 4)"
     },
     {
       "id": "history_shortfall",
