@@ -15,7 +15,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2026-data-book/section-iv-financial-data-2026/",
       "raw": "data/raw/ICCB-FY2025-operating-revenues-by-source.xlsx",
       "site_file": "data/revenue.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "Table IV-11 "
     },
     {
       "id": "iccb-iv-7-fy2025",
@@ -28,7 +29,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
       "raw": "data/raw/ICCB-FY2025-operating-grants-by-type.xlsx",
       "site_file": "data/state-grants.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "Table IV-7 "
     },
     {
       "id": "iccb-iv-8-fy2025",
@@ -41,7 +43,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
       "raw": "data/raw/ICCB-FY2025-tuition-and-fee-rates.xlsx",
       "site_file": "data/tuition.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "Table IV-8 "
     },
     {
       "id": "iccb-iv-2-fy2015-fy2025",
@@ -54,7 +57,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
       "raw": "data/raw/ICCB-FY15-FY25-operating-grants-appropriated.xlsx",
       "site_file": "data/grants-trend.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "Table IV-2 "
     },
     {
       "id": "iccb-iv-1-fy2012-fy2025",
@@ -67,7 +71,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2026-data-book/section-iv-financial-data-2026/",
       "raw": "data/raw/ICCB-FY12-FY25-annual-FTE.xlsx",
       "site_file": "data/enrollment.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "Table IV-1 "
     },
     {
       "id": "iccb-iv-1-fy2011-fy2024",
@@ -93,7 +98,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
       "raw": "data/raw/ICCB-Fall2023-II-1-faculty.xlsx",
       "site_file": "data/staff.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "DBII-1_\\d+\\.xlsx$"
     },
     {
       "id": "iccb-ii-2-fall2023",
@@ -106,7 +112,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
       "raw": "data/raw/ICCB-Fall2023-II-2-administrators.xlsx",
       "site_file": "data/staff.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "DBII-2_\\d+\\.xlsx$"
     },
     {
       "id": "iccb-ii-3-fall2023",
@@ -119,7 +126,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
       "raw": "data/raw/ICCB-Fall2023-II-3-other-professional.xlsx",
       "site_file": "data/staff.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "DBII-3_\\d+\\.xlsx$"
     },
     {
       "id": "iccb-ii-4-fall2023",
@@ -132,7 +140,8 @@
       "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
       "raw": "data/raw/ICCB-Fall2023-II-4-classified.xlsx",
       "site_file": "data/staff.csv",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "watch": "DBII-4_\\d+\\.xlsx$"
     },
     {
       "id": "iccb-fy2027-technical-appendix",
@@ -155,8 +164,7 @@
       "site_file": "data/history.json",
       "checked": "2026-12-18",
       "page": "https://partnershipfcc.org/publications/advancing-adequacy/",
-      "note": "Published September 18, 2024. The PDF file name still says 'Exploring Equitable Report', an earlier working title.",
-      "needed": "Final check against the report before launch."
+      "note": "Published September 18, 2024. The PDF file name still says 'Exploring Equitable Report', an earlier working title."
     },
     {
       "id": "ibhe-2021",
@@ -166,8 +174,7 @@
       "url": "https://ibhestrategicplan.ibhe.org/pdf/A_Thriving_Illinois_06-15-21.pdf",
       "site_file": "data/history.json",
       "checked": "2026-12-18",
-      "note": "Printed p. 23 gives FY2002 shares of 27.4% state, 30.6% tuition and fees, 42% property taxes, and FY2019 shares of 14.4%, 40.4% and 45.2%. IBHE calls these shares of community college costs. The Partnership's Figure 5 rounds them. A copy is also at https://provost.illinoisstate.edu/downloads/planning/A_Thriving_Illinois_06-15-21.pdf",
-      "needed": "Final check against the report before launch."
+      "note": "Printed p. 23 gives FY2002 shares of 27.4% state, 30.6% tuition and fees, 42% property taxes, and FY2019 shares of 14.4%, 40.4% and 45.2%. IBHE calls these shares of community college costs. The Partnership's Figure 5 rounds them. A copy is also at https://provost.illinoisstate.edu/downloads/planning/A_Thriving_Illinois_06-15-21.pdf"
     },
     {
       "id": "grapevine-fy2002",
@@ -177,8 +184,7 @@
       "url": "https://education-v3.webdev.illinoisstate.edu/downloads/grapevine/historical/Appropriations%202001-02.pdf",
       "site_file": "data/history.json",
       "checked": "2026-12-18",
-      "note": "Appendix A, Illinois (pp. 39-40), in thousands: subtotal community colleges 409,066; state aid to community colleges 406,358.",
-      "needed": "Final check against the report before launch."
+      "note": "Appendix A, Illinois (pp. 39-40), in thousands: subtotal community colleges 409,066; state aid to community colleges 406,358."
     },
     {
       "id": "civic-federation-cc-finances",
@@ -188,8 +194,7 @@
       "url": "https://civicfed.org/civic-federation/blog/examination-finances-illinois-community-colleges",
       "site_file": "data/history.json",
       "checked": "2026-12-18",
-      "note": "Blog post of August 24, 2018: City Colleges equalization fell from more than $16 million in FY2002 to $50,000 in FY2005 and $0 after.",
-      "needed": "Final check against the report before launch."
+      "note": "Blog post of August 24, 2018: City Colleges equalization fell from more than $16 million in FY2002 to $50,000 in FY2005 and $0 after."
     },
     {
       "id": "idor-ptell",
