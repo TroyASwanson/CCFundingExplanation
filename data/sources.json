@@ -1,0 +1,1229 @@
+{
+  "_about": "Every figure on the page, with its source. The Sources section at the bottom of the page is built from this file. scripts/check-data.py recomputes each ICCB figure from the data files and fails if any value here no longer matches.",
+  "updated": "2026-12-18",
+  "revenue_year": "FY2025",
+  "formula_year": "FY2027",
+  "sources": [
+    {
+      "id": "iccb-iv-11-fy2025",
+      "publisher": "Illinois Community College Board",
+      "title": "Fiscal Year 2025 Audited Operating Revenues by Source",
+      "table": "Data Book Table IV-11",
+      "year": "FY2025",
+      "data_book": "2026 Data Book, Section IV",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2026/Table%20IV-11%20%E2%80%93%20Fiscal%20Year%202025%20Audited%20Operating%20Revenues%20By%20Source.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2026-data-book/section-iv-financial-data-2026/",
+      "raw": "data/raw/ICCB-FY2025-operating-revenues-by-source.xlsx",
+      "site_file": "data/revenue.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-iv-7-fy2025",
+      "publisher": "Illinois Community College Board",
+      "title": "Summary of FY25 ICCB Operating Grants to Illinois Public Community Colleges (Public Act 103-0589)",
+      "table": "Data Book Table IV-7",
+      "year": "FY2025",
+      "data_book": "2025 Data Book, Section IV",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2025/Table%20IV%20Finance/Table%20IV-7%20%E2%80%93%20Summary%20of%20FY25%20ICCB%20Operating%20Grants%20To%20Illinois%20Public%20Community%20Colleges%20Public%20Act%20103-0589.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
+      "raw": "data/raw/ICCB-FY2025-operating-grants-by-type.xlsx",
+      "site_file": "data/state-grants.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-iv-8-fy2025",
+      "publisher": "Illinois Community College Board",
+      "title": "Per Capita Costs and Student Tuition and Fee Rates at Illinois Community College Districts",
+      "table": "Data Book Table IV-8",
+      "year": "FY2025",
+      "data_book": "2025 Data Book, Section IV (revised file, v2)",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2026/Table%20IV-8%20%E2%80%93%20Per%20Capita%20Costs%20and%20Student%20Tuition%20and%20Fee%20Rates%20at%20Illinois%C2%A0Community%20College%20Districts%20v2.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
+      "raw": "data/raw/ICCB-FY2025-tuition-and-fee-rates.xlsx",
+      "site_file": "data/tuition.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-iv-2-fy2015-fy2025",
+      "publisher": "Illinois Community College Board",
+      "title": "Total ICCB Direct Operating Grants Appropriated to Community Colleges, FY2015 through FY2025",
+      "table": "Data Book Table IV-2",
+      "year": "FY2015 to FY2025",
+      "data_book": "2025 Data Book, Section IV",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2025/Table%20IV%20Finance/Table%20IV-2%20%E2%80%93%20Total%20ICCB%20Direct%20Operating%20Grants%20Appropriated%20to%20Community%20Colleges%20FY15-FY25.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
+      "raw": "data/raw/ICCB-FY15-FY25-operating-grants-appropriated.xlsx",
+      "site_file": "data/grants-trend.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-iv-1-fy2011-fy2024",
+      "publisher": "Illinois Community College Board",
+      "title": "Annual FTE Students, FY2011 through FY2024",
+      "table": "Data Book Table IV-1",
+      "year": "FY2011 to FY2024",
+      "data_book": "2025 Data Book, Section IV",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2025/Table%20IV%20Finance/Table%20IV-1%20%E2%80%93%20Annual%20FTE%20Students%20FY11-FY24.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
+      "raw": "data/raw/ICCB-FY11-FY24-annual-FTE.xlsx",
+      "site_file": "data/enrollment.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-ii-1-fall2023",
+      "publisher": "Illinois Community College Board",
+      "title": "Summary of Instructional Teaching Faculty (9 and 12 mos.) by Gender and Employment Status, Fall 2023",
+      "table": "Data Book Table II-1",
+      "year": "Fall 2023",
+      "data_book": "2024 Data Book, Section II",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2024/section-ii/DBII-1_23.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
+      "raw": "data/raw/ICCB-Fall2023-II-1-faculty.xlsx",
+      "site_file": "data/staff.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-ii-2-fall2023",
+      "publisher": "Illinois Community College Board",
+      "title": "Summary of Administrative Staff by Gender and Employment Status, Fall 2023",
+      "table": "Data Book Table II-2",
+      "year": "Fall 2023",
+      "data_book": "2024 Data Book, Section II",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2024/section-ii/DBII-2_23.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
+      "raw": "data/raw/ICCB-Fall2023-II-2-administrators.xlsx",
+      "site_file": "data/staff.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-ii-3-fall2023",
+      "publisher": "Illinois Community College Board",
+      "title": "Summary of Other Nonteaching Professional Staff (9 and 12 month) by Gender and Employment Status, Fall 2023",
+      "table": "Data Book Table II-3",
+      "year": "Fall 2023",
+      "data_book": "2024 Data Book, Section II",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2024/section-ii/DBII-3_23.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
+      "raw": "data/raw/ICCB-Fall2023-II-3-other-professional.xlsx",
+      "site_file": "data/staff.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-ii-4-fall2023",
+      "publisher": "Illinois Community College Board",
+      "title": "Summary of Civil Service or Classified Staff by Gender and Employment Status, Fall 2023",
+      "table": "Data Book Table II-4",
+      "year": "Fall 2023",
+      "data_book": "2024 Data Book, Section II",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2024/section-ii/DBII-4_23.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2024-data-book/section-ii-faculty-and-staff-data/",
+      "raw": "data/raw/ICCB-Fall2023-II-4-classified.xlsx",
+      "site_file": "data/staff.csv",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "iccb-fy2027-technical-appendix",
+      "publisher": "Illinois Community College Board",
+      "title": "FY 2027 Operating Budget Appropriation and Supporting Technical Data (Operating Technical Appendix)",
+      "table": "Appropriation Summary; Tables 5, 7 and 14",
+      "year": "FY2027",
+      "url": "https://www.iccb.org/wp-content/uploads/2026/06/FY27%20Operating%20Technical%20Appendix.pdf",
+      "page": "https://www.iccb.org/divisions/financial-compliance-program-accountability/budgets-and-allocations/",
+      "raw": "data/raw/ICCB-FY2027-operating-technical-appendix.pdf",
+      "site_file": "data/formula.json",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "partnership-2024",
+      "publisher": "Partnership for College Completion",
+      "title": "Exploring Equitable Funding",
+      "year": "2024",
+      "url": null,
+      "site_file": "data/history.json",
+      "checked": null,
+      "needed": "Link and page check. Not yet verified against the report."
+    },
+    {
+      "id": "ibhe-2021",
+      "publisher": "Illinois Board of Higher Education",
+      "title": "2021 report cited by the Partnership for the 2002 and 2019 revenue shares (p. 23)",
+      "year": "2021",
+      "url": null,
+      "site_file": "data/history.json",
+      "checked": null,
+      "needed": "Exact title and link. The plan says to check this report directly before launch."
+    },
+    {
+      "id": "grapevine-fy2002",
+      "publisher": "Grapevine, Illinois State University",
+      "title": "FY 2002 state appropriations for higher education",
+      "year": "FY2002",
+      "url": null,
+      "site_file": "data/history.json",
+      "checked": null,
+      "needed": "Link and check of Appendix A."
+    },
+    {
+      "id": "civic-federation-cc-finances",
+      "publisher": "Civic Federation",
+      "title": "An Examination of the Finances of Illinois Community Colleges",
+      "year": null,
+      "url": null,
+      "site_file": "data/history.json",
+      "checked": null,
+      "needed": "Year, link and page."
+    },
+    {
+      "id": "idor-ptell",
+      "publisher": "Illinois Department of Revenue",
+      "title": "Property Tax Extension Limitation Law (PTELL) guide",
+      "year": null,
+      "url": null,
+      "checked": null,
+      "needed": "Link."
+    },
+    {
+      "id": "idor-cpprt",
+      "publisher": "Illinois Department of Revenue",
+      "title": "Personal Property Replacement Tax",
+      "year": null,
+      "url": null,
+      "checked": null,
+      "needed": "Link."
+    },
+    {
+      "id": "ilga-find-my-legislator",
+      "publisher": "Illinois General Assembly",
+      "title": "Find My Legislator",
+      "year": "Live",
+      "url": null,
+      "checked": null,
+      "needed": "Link (step 16)."
+    },
+    {
+      "id": "shortfall-map",
+      "publisher": "Troy Swanson",
+      "title": "Community College Shortfall Map (district boundaries, data/geo.json and scripts/geo.py)",
+      "year": "December 2026",
+      "url": "https://github.com/TroyASwanson/ComCollegeShortfallMap",
+      "site_file": "data/districts-geo.json",
+      "checked": "2026-12-18",
+      "notes": "Copied unchanged from commit 1765c84. Built from US Census county shapes (US Atlas). Districts are assembled from whole or partial counties, so boundaries are approximate. Check the Chicagoland districts against ICCB's district map before launch."
+    }
+  ],
+  "figures": [
+    {
+      "id": "formula_full_amount",
+      "step": [
+        1,
+        11,
+        12
+      ],
+      "label": "Base operating grant at full formula",
+      "value": 987175810,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 7",
+      "display": "$987 million"
+    },
+    {
+      "id": "base_operating_appropriation_fy2027",
+      "step": [
+        1,
+        6,
+        12
+      ],
+      "label": "Base operating grant appropriated",
+      "value": 214516100,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 7",
+      "display": "$215 million"
+    },
+    {
+      "id": "formula_funded_share",
+      "step": [
+        1
+      ],
+      "label": "Share of the formula amount the state budgeted",
+      "value": 21.7,
+      "unit": "percent",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 7 (214,516,100 / 987,175,810)",
+      "display": "22 cents on the dollar"
+    },
+    {
+      "id": "formula_gap",
+      "step": [
+        1,
+        12,
+        16
+      ],
+      "label": "Gap between formula and appropriation",
+      "value": 772659710,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 7",
+      "display": "$773 million"
+    },
+    {
+      "id": "rate_cut",
+      "step": [
+        1,
+        6,
+        12
+      ],
+      "label": "Cut to every credit-hour rate",
+      "value": 78.27,
+      "unit": "percent",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 7"
+    },
+    {
+      "id": "total_operating_revenue",
+      "step": [
+        2,
+        10
+      ],
+      "label": "Total operating revenue, all 39 districts",
+      "value": 2358292965.81,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$2.36 billion"
+    },
+    {
+      "id": "share_local_taxes",
+      "step": [
+        2,
+        3
+      ],
+      "label": "Local property taxes, share of operating revenue",
+      "value": 46.2,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_tuition_fees",
+      "step": [
+        2,
+        4
+      ],
+      "label": "Tuition and fees, share of operating revenue",
+      "value": 31.7,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_iccb_grants",
+      "step": [
+        2,
+        5
+      ],
+      "label": "State ICCB grants, share of operating revenue",
+      "value": 13.6,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_three_main",
+      "step": [
+        2
+      ],
+      "label": "Three main sources combined",
+      "value": 91,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_cpprt",
+      "step": [
+        2,
+        9
+      ],
+      "label": "Replacement tax (CPPRT), share",
+      "value": 2.0,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_other",
+      "step": [
+        2,
+        9
+      ],
+      "label": "Other income, share",
+      "value": 6.2,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_other_state",
+      "step": [
+        9
+      ],
+      "label": "Other state money, share",
+      "value": 0.2,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "share_federal",
+      "step": [
+        9
+      ],
+      "label": "Federal money, share",
+      "value": 0.1,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "amount_local_taxes",
+      "step": [
+        3
+      ],
+      "label": "Local property taxes",
+      "value": 1089145459.04,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$1.09 billion"
+    },
+    {
+      "id": "districts_local_largest",
+      "step": [
+        3
+      ],
+      "label": "Districts where local taxes are the largest source",
+      "value": 24,
+      "unit": "districts",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "local_share_min",
+      "step": [
+        3,
+        15
+      ],
+      "label": "Lowest local-tax share (Illinois Eastern)",
+      "value": 16.7,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "local_share_max",
+      "step": [
+        3,
+        15
+      ],
+      "label": "Highest local-tax share (Oakton)",
+      "value": 65.7,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "local_share_chicago",
+      "step": [
+        3,
+        15
+      ],
+      "label": "City Colleges of Chicago local-tax share",
+      "value": 50.7,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "statewide_eav",
+      "step": [
+        3
+      ],
+      "label": "Statewide equalized assessed value (lesser of 2025 or two-year average)",
+      "value": 456866655746,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 14",
+      "display": "about $457 billion"
+    },
+    {
+      "id": "statewide_tax_rate_per_100",
+      "step": [
+        3
+      ],
+      "label": "Statewide weighted average tax rate per $100 of EAV",
+      "value": 0.24,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 14 (0.00238476166 x 100)",
+      "display": "about 24 cents"
+    },
+    {
+      "id": "amount_tuition_fees",
+      "step": [
+        4
+      ],
+      "label": "Tuition and fees",
+      "value": 747980933.87,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$748 million"
+    },
+    {
+      "id": "districts_tuition_largest",
+      "step": [
+        4
+      ],
+      "label": "Districts where tuition and fees are the largest source",
+      "value": 12,
+      "unit": "districts",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "tuition_rate_average",
+      "step": [
+        4,
+        14
+      ],
+      "label": "Average tuition and fees per credit hour, across districts",
+      "value": 160.42,
+      "unit": "dollars",
+      "source": "iccb-iv-8-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "tuition_rate_min",
+      "step": [
+        4
+      ],
+      "label": "Lowest tuition and fees per credit hour (Southwestern)",
+      "value": 132,
+      "unit": "dollars",
+      "source": "iccb-iv-8-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "tuition_rate_max",
+      "step": [
+        4
+      ],
+      "label": "Highest tuition and fees per credit hour (Highland)",
+      "value": 204,
+      "unit": "dollars",
+      "source": "iccb-iv-8-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "tuition_30_hours",
+      "step": [
+        4
+      ],
+      "label": "Average rate times 30 credit hours",
+      "value": 4812.6,
+      "unit": "dollars",
+      "source": "iccb-iv-8-fy2025",
+      "year": "FY2025",
+      "display": "about $4,800"
+    },
+    {
+      "id": "amount_iccb_grants",
+      "step": [
+        5
+      ],
+      "label": "State ICCB grants (operating revenue)",
+      "value": 320046168,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$320 million"
+    },
+    {
+      "id": "fy2027_unrestricted",
+      "step": [
+        5
+      ],
+      "label": "Unrestricted state grants",
+      "value": 316124000,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "fy2027_restricted",
+      "step": [
+        5
+      ],
+      "label": "Restricted state grants",
+      "value": 128592800,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "fy2027_general_funds",
+      "step": [
+        5
+      ],
+      "label": "State general funds for community colleges",
+      "value": 444716800,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "grants_fy2015",
+      "step": [
+        5
+      ],
+      "label": "ICCB operating grants appropriated",
+      "value": 278773899,
+      "unit": "dollars",
+      "source": "iccb-iv-2-fy2015-fy2025",
+      "year": "FY2015",
+      "display": "$278.8 million"
+    },
+    {
+      "id": "grants_fy2016",
+      "step": [
+        5
+      ],
+      "label": "ICCB operating grants appropriated (budget impasse)",
+      "value": 74142300,
+      "unit": "dollars",
+      "source": "iccb-iv-2-fy2015-fy2025",
+      "year": "FY2016",
+      "display": "$74.1 million"
+    },
+    {
+      "id": "grants_fy2025",
+      "step": [
+        5
+      ],
+      "label": "ICCB operating grants appropriated",
+      "value": 303553806,
+      "unit": "dollars",
+      "source": "iccb-iv-2-fy2015-fy2025",
+      "year": "FY2025",
+      "display": "$303.6 million"
+    },
+    {
+      "id": "grants_change_fy2015_fy2025",
+      "step": [
+        5
+      ],
+      "label": "Change FY2015 to FY2025, before inflation",
+      "value": 9,
+      "unit": "percent",
+      "source": "iccb-iv-2-fy2015-fy2025",
+      "year": "FY2015 to FY2025"
+    },
+    {
+      "id": "base_operating_fy2025",
+      "step": [
+        6
+      ],
+      "label": "Base operating grant",
+      "value": 206206010,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025",
+      "display": "$206.2 million"
+    },
+    {
+      "id": "base_share_of_grants",
+      "step": [
+        6
+      ],
+      "label": "Base operating grant, share of state operating grants (Table IV-7 total)",
+      "value": 67,
+      "unit": "percent",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "local_tax_deduction",
+      "step": [
+        6,
+        11
+      ],
+      "label": "Local tax deduction per credit hour",
+      "value": 250.34,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 5"
+    },
+    {
+      "id": "fte_fy2011",
+      "step": [
+        6
+      ],
+      "label": "Full-time-equivalent students",
+      "value": 243149.1,
+      "unit": "students",
+      "source": "iccb-iv-1-fy2011-fy2024",
+      "year": "FY2011",
+      "display": "243,149"
+    },
+    {
+      "id": "fte_fy2024",
+      "step": [
+        6
+      ],
+      "label": "Full-time-equivalent students",
+      "value": 147019,
+      "unit": "students",
+      "source": "iccb-iv-1-fy2011-fy2024",
+      "year": "FY2024"
+    },
+    {
+      "id": "fte_change",
+      "step": [
+        6
+      ],
+      "label": "Change in FTE students, FY2011 to FY2024",
+      "value": -40,
+      "unit": "percent",
+      "source": "iccb-iv-1-fy2011-fy2024",
+      "year": "FY2011 to FY2024"
+    },
+    {
+      "id": "equalization_fy2025",
+      "step": [
+        7
+      ],
+      "label": "Equalization grant",
+      "value": 81597600,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025",
+      "display": "$81.6 million"
+    },
+    {
+      "id": "equalization_districts",
+      "step": [
+        7
+      ],
+      "label": "Districts receiving equalization",
+      "value": 30,
+      "unit": "districts",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "equalization_minimum_districts",
+      "step": [
+        7
+      ],
+      "label": "Districts receiving only the $50,000 minimum",
+      "value": 9,
+      "unit": "districts",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "equalization_threshold",
+      "step": [
+        7
+      ],
+      "label": "Equalization threshold per FTE student",
+      "value": 8464,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 14"
+    },
+    {
+      "id": "equalization_threshold_prorated",
+      "step": [
+        7
+      ],
+      "label": "Prorated equalization threshold",
+      "value": 7037,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 14"
+    },
+    {
+      "id": "equalization_proration",
+      "step": [
+        7,
+        12
+      ],
+      "label": "Threshold proration",
+      "value": 83.1,
+      "unit": "percent",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 14"
+    },
+    {
+      "id": "equalization_fy2027",
+      "step": [
+        7
+      ],
+      "label": "Equalization appropriated",
+      "value": 84886000,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "city_colleges_grant_fy2025",
+      "step": [
+        8
+      ],
+      "label": "City Colleges of Chicago grant (Legislative Add On)",
+      "value": 15201800,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "veterans_fy2025",
+      "step": [
+        8
+      ],
+      "label": "Veterans and National Guard grant",
+      "value": 3123528.77,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "small_college_fy2025",
+      "step": [
+        8
+      ],
+      "label": "Small college grant",
+      "value": 548396,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "small_college_districts",
+      "step": [
+        8
+      ],
+      "label": "Districts receiving the small college grant",
+      "value": 20,
+      "unit": "districts",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "performance_fy2025",
+      "step": [
+        8
+      ],
+      "label": "Performance-based grant",
+      "value": 358990,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "other_grants_combined",
+      "step": [
+        8
+      ],
+      "label": "City Colleges, veterans, small college and performance combined",
+      "value": 19232714.77,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025",
+      "display": "$19.2 million"
+    },
+    {
+      "id": "city_colleges_grant_fy2027",
+      "step": [
+        8
+      ],
+      "label": "City Colleges of Chicago grant",
+      "value": 15814500,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "veterans_fy2027",
+      "step": [
+        8
+      ],
+      "label": "Veterans grant",
+      "value": 3200000,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "small_college_fy2027",
+      "step": [
+        8
+      ],
+      "label": "Small college grant",
+      "value": 548400,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "performance_fy2027",
+      "step": [
+        8
+      ],
+      "label": "Performance-based funding",
+      "value": 359000,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "cte_fy2027",
+      "step": [
+        8
+      ],
+      "label": "Career and technical education formula grant (restricted)",
+      "value": 18989900,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Appropriation Summary"
+    },
+    {
+      "id": "amount_cpprt",
+      "step": [
+        9
+      ],
+      "label": "Replacement tax (CPPRT)",
+      "value": 48213438.05,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$48.2 million"
+    },
+    {
+      "id": "amount_other",
+      "step": [
+        9
+      ],
+      "label": "Other income",
+      "value": 147300227.85,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$147.3 million"
+    },
+    {
+      "id": "amount_other_state",
+      "step": [
+        9
+      ],
+      "label": "Other state",
+      "value": 4097920,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$4.1 million"
+    },
+    {
+      "id": "amount_federal",
+      "step": [
+        9
+      ],
+      "label": "Federal",
+      "value": 1508819,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$1.5 million"
+    },
+    {
+      "id": "squares_statewide",
+      "step": [
+        2,
+        10
+      ],
+      "label": "Statewide squares (property taxes, tuition and fees, state, replacement tax, federal and other)",
+      "value": [
+        46,
+        32,
+        14,
+        2,
+        6
+      ],
+      "unit": "squares of 100",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "chicago_total",
+      "step": [
+        15
+      ],
+      "label": "City Colleges of Chicago operating revenue",
+      "value": 318745721,
+      "unit": "dollars",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025",
+      "display": "$318.7 million"
+    },
+    {
+      "id": "chicago_share_tuition_fees",
+      "step": [
+        15
+      ],
+      "label": "City Colleges of Chicago tuition and fees share",
+      "value": 28.3,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "chicago_share_iccb",
+      "step": [
+        15
+      ],
+      "label": "City Colleges of Chicago ICCB grants share",
+      "value": 16.0,
+      "unit": "percent",
+      "source": "iccb-iv-11-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "faculty_full_time",
+      "step": [
+        14
+      ],
+      "label": "Full-time instructors",
+      "value": 4233,
+      "unit": "people",
+      "source": "iccb-ii-1-fall2023",
+      "year": "Fall 2023"
+    },
+    {
+      "id": "faculty_part_time",
+      "step": [
+        14
+      ],
+      "label": "Part-time instructors",
+      "value": 8807,
+      "unit": "people",
+      "source": "iccb-ii-1-fall2023",
+      "year": "Fall 2023"
+    },
+    {
+      "id": "faculty_part_time_share",
+      "step": [
+        14
+      ],
+      "label": "Share of instructors who are part-time",
+      "value": 68,
+      "unit": "percent",
+      "source": "iccb-ii-1-fall2023",
+      "year": "Fall 2023"
+    },
+    {
+      "id": "administrators",
+      "step": [
+        14
+      ],
+      "label": "Administrators",
+      "value": 1639,
+      "unit": "people",
+      "source": "iccb-ii-2-fall2023",
+      "year": "Fall 2023"
+    },
+    {
+      "id": "other_professional",
+      "step": [
+        14
+      ],
+      "label": "Other professional staff",
+      "value": 6867,
+      "unit": "people",
+      "source": "iccb-ii-3-fall2023",
+      "year": "Fall 2023"
+    },
+    {
+      "id": "classified",
+      "step": [
+        14
+      ],
+      "label": "Classified staff",
+      "value": 5372,
+      "unit": "people",
+      "source": "iccb-ii-4-fall2023",
+      "year": "Fall 2023"
+    },
+    {
+      "id": "history_state_share",
+      "step": [
+        13
+      ],
+      "label": "State share of revenue, 2002 and 2019 (three main sources only, from IBHE)",
+      "value": [
+        27,
+        14
+      ],
+      "unit": "percent",
+      "source": "partnership-2024",
+      "year": "2002 and 2019",
+      "where": "Figure 5, p. 10"
+    },
+    {
+      "id": "history_tuition_share",
+      "step": [
+        13
+      ],
+      "label": "Tuition and fees share, 2002 and 2019",
+      "value": [
+        31,
+        40
+      ],
+      "unit": "percent",
+      "source": "partnership-2024",
+      "year": "2002 and 2019",
+      "where": "Figure 5, p. 10"
+    },
+    {
+      "id": "history_local_share",
+      "step": [
+        13
+      ],
+      "label": "Local property tax share, 2002 and 2019",
+      "value": [
+        42,
+        45
+      ],
+      "unit": "percent",
+      "source": "partnership-2024",
+      "year": "2002 and 2019",
+      "where": "Figure 5, p. 10"
+    },
+    {
+      "id": "history_appropriation_real",
+      "step": [
+        13
+      ],
+      "label": "State general-fund appropriations in 2023 dollars, FY2004 and FY2023",
+      "value": [
+        469000000,
+        361000000
+      ],
+      "unit": "dollars",
+      "source": "partnership-2024",
+      "year": "FY2004 and FY2023",
+      "where": "p. 11"
+    },
+    {
+      "id": "history_shortfall",
+      "step": [
+        12
+      ],
+      "label": "Base operating shortfall, FY2010 and FY2021",
+      "value": [
+        98000000,
+        637000000
+      ],
+      "unit": "dollars",
+      "source": "partnership-2024",
+      "year": "FY2010 and FY2021",
+      "where": "p. 13"
+    },
+    {
+      "id": "history_equalization_underfunding",
+      "step": [
+        12
+      ],
+      "label": "Average yearly equalization underfunding",
+      "value": 80000000,
+      "unit": "dollars",
+      "source": "partnership-2024",
+      "year": "Average",
+      "where": "p. 15",
+      "display": "about $80 million"
+    },
+    {
+      "id": "history_tuition",
+      "step": [
+        14
+      ],
+      "label": "Average in-district tuition and fees, 2004 and 2020",
+      "value": [
+        2610,
+        4310
+      ],
+      "unit": "dollars",
+      "source": "partnership-2024",
+      "year": "2004 and 2020",
+      "where": "p. 16"
+    },
+    {
+      "id": "history_tuition_change",
+      "step": [
+        14
+      ],
+      "label": "Rise in tuition and fees after inflation, 2004 to 2020",
+      "value": 65,
+      "unit": "percent",
+      "source": "partnership-2024",
+      "year": "2004 to 2020",
+      "where": "p. 16"
+    },
+    {
+      "id": "history_fy2002_appropriation",
+      "step": [
+        13
+      ],
+      "label": "FY2002 community college appropriation (state aid $406.4 million)",
+      "value": 409100000,
+      "unit": "dollars",
+      "source": "grapevine-fy2002",
+      "year": "FY2002",
+      "where": "Appendix A"
+    },
+    {
+      "id": "history_chicago_equalization",
+      "step": [
+        7,
+        13
+      ],
+      "label": "City Colleges equalization in FY2002 (none from FY2006 on)",
+      "value": 16000000,
+      "unit": "dollars",
+      "source": "civic-federation-cc-finances",
+      "year": "FY2002",
+      "display": "over $16 million"
+    }
+  ]
+}

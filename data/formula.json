@@ -1,0 +1,52 @@
+{
+  "_about": "FY2027 formula figures, typed in by hand from the ICCB FY2027 Operating Budget Appropriation and Supporting Technical Data (the Technical Appendix, data/raw/ICCB-FY2027-operating-technical-appendix.pdf). The PDF is not read automatically. Update this file when ICCB publishes a new Technical Appendix.",
+  "formula_year": "FY2027",
+  "source": "iccb-fy2027-technical-appendix",
+  "appropriation_summary": {
+    "_page": "Appropriation Summary, page 2",
+    "unrestricted": {
+      "base_operating": 214516100,
+      "performance_based_funding": 359000,
+      "small_college": 548400,
+      "city_colleges_of_chicago": 15814500,
+      "equalization": 84886000,
+      "subtotal": 316124000
+    },
+    "restricted": {
+      "career_and_technical_education": 18989900,
+      "veterans": 3200000,
+      "subtotal": 128592800
+    },
+    "total_state_general_funds": 444716800
+  },
+  "local_tax_deduction": {
+    "_page": "Table 5, page 8",
+    "fy2025_local_tax_revenue_ed_om": 1121431857,
+    "less_public_service_revenue": 28302018,
+    "fy2025_local_tax_revenue_for_instruction": 1093129839,
+    "fy2025_unrestricted_funded_hours": 4366629,
+    "per_credit_hour": 250.34
+  },
+  "rate_adjustment": {
+    "_page": "Table 7, page 9",
+    "base_operating_appropriation": 214516100,
+    "full_funding_amount": 987175810,
+    "necessary_rate_adjustment": 772659710,
+    "per_hour_deduction_percent": 78.27
+  },
+  "equalization_threshold": {
+    "_page": "Table 14, page 15",
+    "cpprt_lesser_of_2027_or_two_year_average": 71933214,
+    "statewide_weighted_average_tax_rate": 0.00238476166,
+    "eav_lesser_of_2025_or_two_year_average": 456866655746,
+    "in_district_fte": 137228,
+    "statewide_threshold": 8464,
+    "proration": 0.831455265,
+    "prorated_threshold": 7037,
+    "minimum_grant": 50000
+  },
+  "small_college_flat_allocation": {
+    "_page": "Small College Grants, page 18",
+    "amount": 24420
+  }
+}

@@ -1,0 +1,60 @@
+/* Community College Funding: the quiet civic look of the CCCTU Legislative Dashboard.
+   White cards on a warm-gray ground, near-black ink, one red accent. Phone first. */
+:root{
+  --ground:#F4F3F2; --surface:#FFFFFF; --ink:#17171A; --muted:#5E5A58; --rule:#E2DFDD;
+  --accent:#B3121F; --accent-soft:#FBEAEB;
+  /* square colours (Okabe-Ito), site plan section 8 */
+  --sq-property:#56B4E9; --sq-tuition:#E69F00; --sq-state:#009E73; --sq-cpprt:#F0E442; --sq-other:#CC79A7;
+  --font:"Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+@media (min-width:700px){.wrap{padding:0 24px}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:10}
+.skip:focus{left:8px;top:8px}
+
+/* header: seal and title linking to ccctu.org, two links on the right, red bottom border */
+header.mast{background:var(--surface);border-bottom:3px solid var(--accent)}
+.mast-top{padding-top:14px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:56px;height:56px;flex:none;display:block}
+.brand small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.brand strong{display:block;font-size:26px;line-height:1.1;font-weight:800}
+@media (min-width:700px){.brand img{width:78px;height:78px}.brand strong{font-size:34px}.brand small{font-size:14px}}
+nav.links{display:flex;flex-wrap:wrap;gap:0 20px}
+nav.links a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;text-decoration:none}
+nav.links a:hover{color:var(--accent)}
+
+/* cards */
+main{padding:24px 0 40px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;margin:0 0 16px}
+@media (min-width:700px){.card{padding:28px}}
+.intro h1{font-size:30px;font-weight:800;margin:0 0 8px}
+@media (min-width:700px){.intro h1{font-size:40px}}
+.lede{font-size:18px;color:var(--muted);margin:0 0 12px}
+.notice-dev{background:var(--accent-soft);border-radius:8px;padding:10px 14px}
+.step-count{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.step h2{margin:0 0 8px;font-size:22px}
+.placeholder{color:var(--muted);font-style:italic;margin:0}
+
+/* sources */
+#sources h3{font-size:17px;margin:24px 0 8px}
+.table-scroll{overflow-x:auto}
+table.figures{border-collapse:collapse;width:100%;font-size:14px}
+table.figures th,table.figures td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+table.figures th{font-weight:700;background:var(--ground)}
+table.figures td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.source-list{padding-left:20px}
+ul.source-list li{margin:0 0 8px}
+.needed{color:var(--accent);font-weight:600}
+
+.foot{border-top:1px solid var(--rule);color:var(--muted);font-size:14px;padding:16px 0 32px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.skip,nav.links,.notice-dev{display:none}.card{border:0;padding:0}}

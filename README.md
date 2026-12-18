@@ -1,1 +1,53 @@
-# CCFundingExplanation
+# Community College Funding in Illinois
+
+A scroll-driven explainer on where Illinois community colleges get their money, made by the Cook County College Teachers Union (CCCTU, AFT Local 1600). Plain HTML, CSS and JavaScript, hosted on GitHub Pages, with no build step, no tracking and no analytics.
+
+Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11). Formula figures are FY2027 (ICCB Operating Technical Appendix). Every number on the page comes from a file in `data/` and is listed with its source in `data/sources.json`.
+
+## Files
+
+| Path | What it holds |
+| --- | --- |
+| `index.html` | The page text and structure, readable without JavaScript |
+| `css/site.css` | Dashboard colours, type and layout |
+| `js/sources.js` | Builds the Sources section from `data/sources.json` |
+| `data/revenue.csv` | Operating revenue by source, each district and the state total (Table IV-11, FY2025) |
+| `data/state-grants.csv` | State grants by type, each district and the total (Table IV-7, FY2025) |
+| `data/tuition.csv` | Tuition and fees per credit hour and per capita cost (Table IV-8, FY2025) |
+| `data/grants-trend.csv` | ICCB operating grants, FY2015 to FY2025 (Table IV-2) |
+| `data/enrollment.csv` | Full-time-equivalent students, FY2011 to FY2024 (Table IV-1) |
+| `data/staff.csv` | Faculty and staff headcounts, statewide (Tables II-1 to II-4, fall 2023) |
+| `data/districts.csv` | District numbers with short and full college names |
+| `data/formula.json` | FY2027 formula figures, typed in from the Technical Appendix PDF |
+| `data/history.json` | 2002 to 2023 comparison figures from the Partnership for College Completion and other reports |
+| `data/sources.json` | Every figure on the page with its source, table, year and link |
+| `data/districts-geo.json` | District outlines as SVG paths, from the Community College Shortfall Map |
+| `data/raw/` | The original ICCB spreadsheets and the Technical Appendix PDF |
+| `scripts/build-data.py` | Rebuilds the CSV files from `data/raw/` |
+| `scripts/check-data.py` | Checks the data files and `sources.json` |
+| `scripts/geo.py` | Rebuilds `data/districts-geo.json` from US Census county shapes |
+
+More files arrive with later milestones: `js/story.js`, `js/squares.js`, `js/map.js`, the district map SVG, and the monthly data-update job.
+
+## Viewing locally
+
+The page loads its data with `fetch`, which browsers block for files opened straight from disk. Start a small local server from the repository folder and open http://localhost:8000:
+
+```sh
+python3 -m http.server 8000
+```
+
+## Updating the data each year
+
+1. Download the new ICCB Data Book spreadsheets (Tables IV-1, IV-2, IV-7, IV-8, IV-11 and II-1 to II-4) into `data/raw/`, and update the file names and expected years at the top of `scripts/build-data.py`.
+2. Rebuild the CSV files: `pip install openpyxl`, then `python3 scripts/build-data.py`.
+3. When a new Technical Appendix comes out, type its figures into `data/formula.json` by hand.
+4. Update the years, links and "checked" dates in `data/sources.json`.
+5. Run `python3 scripts/check-data.py`. It confirms that districts add up to ICCB's totals, that every set of squares adds up to 100, and that every figure in `sources.json` still matches the data. Where a figure changed, it says which one, so you can update the value and the page text that quotes it.
+6. Open a pull request. The same check runs automatically on every pull request.
+
+The squares round each source's share to whole squares and give any leftover square to the source with the largest remainder, so they always add up to exactly 100.
+
+## Credits
+
+District boundaries are copied unchanged from the [Community College Shortfall Map](https://github.com/TroyASwanson/ComCollegeShortfallMap) (`data/geo.json` and `scripts/geo.py`, commit 1765c84). They are assembled from whole or partial US Census county shapes, so they are approximate. The Chicagoland districts need checking against ICCB's district map before launch.
