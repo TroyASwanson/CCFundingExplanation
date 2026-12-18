@@ -830,6 +830,47 @@
       "where": "Appropriation Summary"
     },
     {
+      "id": "equalization_full_fy2027",
+      "step": [
+        7,
+        12
+      ],
+      "label": "Equalization grants at full funding",
+      "value": 179933687,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 15",
+      "display": "$179.9 million"
+    },
+    {
+      "id": "equalization_funded_share",
+      "step": [
+        7,
+        12
+      ],
+      "label": "Share of full equalization appropriated",
+      "value": 47,
+      "unit": "percent",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 15"
+    },
+    {
+      "id": "equalization_gap_fy2027",
+      "step": [
+        7,
+        12
+      ],
+      "label": "Equalization gap",
+      "value": 95047687,
+      "unit": "dollars",
+      "source": "iccb-fy2027-technical-appendix",
+      "year": "FY2027",
+      "where": "Table 15",
+      "display": "$95 million"
+    },
+    {
       "id": "city_colleges_grant_fy2025",
       "step": [
         8
@@ -867,9 +908,31 @@
       "step": [
         8
       ],
-      "label": "Districts receiving the small college grant",
+      "label": "Districts receiving a small college grant (18 at $24,927, 2 at $49,855)",
       "value": 20,
       "unit": "districts",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "small_college_base_fy2025",
+      "step": [
+        8
+      ],
+      "label": "Small college grant, most districts",
+      "value": 24927,
+      "unit": "dollars",
+      "source": "iccb-iv-7-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "small_college_double_fy2025",
+      "step": [
+        8
+      ],
+      "label": "Small college grant, Shawnee and Southeastern",
+      "value": 49855,
+      "unit": "dollars",
       "source": "iccb-iv-7-fy2025",
       "year": "FY2025"
     },
