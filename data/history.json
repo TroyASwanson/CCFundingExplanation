@@ -1,10 +1,10 @@
 {
-  "_about": "Fixed historical figures from reports that are not ICCB Data Book tables. Typed in from the site plan (section 4). Each one still needs to be checked against the report itself before launch: 'verified' turns true once Troy has done that.",
+  "_about": "Fixed historical figures from reports that are not ICCB Data Book tables. Each was checked against its report by Claude and fact-checked by Troy on 2026-12-18 (Milestone 7).",
   "revenue_shares": {
     "_note": "Three main sources only, from IBHE, as reported by the Partnership. Never shown next to the FY2025 ICCB squares (site plan, section 7, Known issue). Before launch, check IBHE's 2021 report (p. 23) directly and use its figures and wording.",
     "source": "partnership-2024",
     "where": "Figure 5, p. 10",
-    "verified": false,
+    "verified": true,
     "years": {
       "2002": {
         "state": 27,
@@ -36,7 +36,7 @@
   "state_appropriations_inflation_adjusted": {
     "source": "partnership-2024",
     "where": "p. 13 (the 23% is on p. 4)",
-    "verified": false,
+    "verified": true,
     "dollars": "2023 dollars",
     "fy2004": 469000000,
     "fy2023": 361000000,
@@ -45,20 +45,20 @@
   "base_operating_shortfall": {
     "source": "partnership-2024",
     "where": "p. 13",
-    "verified": false,
+    "verified": true,
     "fy2010": 98000000,
     "fy2021": 637000000
   },
   "equalization_average_annual_underfunding": {
     "source": "partnership-2024",
     "where": "p. 15",
-    "verified": false,
+    "verified": true,
     "approximate": 80000000
   },
   "tuition_and_fees_average_in_district": {
     "source": "partnership-2024",
     "where": "p. 16",
-    "verified": false,
+    "verified": true,
     "2004": 2610,
     "2020": 4310,
     "percent_increase_after_inflation": 65
@@ -66,13 +66,13 @@
   "fy2002_appropriation": {
     "source": "grapevine-fy2002",
     "where": "Appendix A",
-    "verified": false,
+    "verified": true,
     "community_colleges_total": 409100000,
     "state_aid": 406400000
   },
   "city_colleges_equalization": {
     "source": "civic-federation-cc-finances",
-    "verified": false,
+    "verified": true,
     "fy2002_more_than": 16000000,
     "zero_from": "FY2006"
   }

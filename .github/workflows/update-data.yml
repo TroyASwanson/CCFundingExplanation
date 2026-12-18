@@ -1,0 +1,73 @@
+name: Monthly ICCB data check
+
+# Looks for new or revised ICCB figures once a month and opens a pull request for
+# Troy to review. It never publishes anything itself. See scripts/update-data.py.
+
+on:
+  schedule:
+    - cron: "17 14 3 * *"   # the 3rd of each month, 14:17 UTC (morning in Illinois)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: update-data
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: data-update
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+
+      - name: Look for new ICCB figures
+        id: look
+        run: |
+          set +e
+          python3 scripts/update-data.py "$RUNNER_TEMP/report.md" > "$RUNNER_TEMP/log.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/log.txt"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != 0 ] && [ "$code" != 10 ]; then exit 1; fi
+
+      - name: Open or update the pull request
+        if: steps.look.outputs.code == '10'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A data
+          git commit -m "Monthly ICCB data check: new figures to review"
+          git push --force origin "$BRANCH"
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "New ICCB figures to review ($(date +%B\ %Y))" \
+              --body-file "$RUNNER_TEMP/report.md" --assignee TroyASwanson
+          else
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/report.md"
+          fi
+
+      - name: Open an issue if the check itself failed
+        if: failure()
+        run: |
+          {
+            echo "The monthly ICCB data check stopped. ICCB may have moved or renamed a file."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/log.txt" 2>/dev/null
+            echo '```'
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Monthly ICCB data check needs attention" \
+            --body-file "$RUNNER_TEMP/issue.md" --assignee TroyASwanson

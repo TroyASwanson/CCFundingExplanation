@@ -29,6 +29,8 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `data/raw/` | The original ICCB spreadsheets and the Technical Appendix PDF |
 | `scripts/build-data.py` | Rebuilds the CSV files from `data/raw/` |
 | `scripts/check-data.py` | Checks the data files and `sources.json` |
+| `scripts/update-data.py` | The monthly check for new ICCB figures |
+| `.github/workflows/update-data.yml` | Runs that check on the 3rd of each month |
 | `TESTING.md` | Test results, and the checks to run on real phones and screen readers |
 | `scripts/illinois-outline.py` | Builds the Illinois outline used in the opening and the state icon |
 | `scripts/geo.py` | Rebuilds `data/districts-geo.json` from US Census county shapes |
@@ -45,6 +47,10 @@ python3 -m http.server 8000
 
 ## Updating the data each year
 
+A GitHub Action (`.github/workflows/update-data.yml`, running `scripts/update-data.py`) checks ICCB's Data Book pages on the 3rd of each month. If ICCB revises a file the page uses, it rebuilds the data, runs the data check and opens a pull request listing the figures that changed. If a newer Data Book has one of the tables, it saves the files to `data/raw/incoming/` and opens a pull request with the steps below. If ICCB posts a newer Operating Technical Appendix, the pull request says so, since its figures are typed in by hand. If it cannot find a file, it opens an issue instead. It never publishes anything: nothing changes on the live page until Troy merges. It can also be run by hand from the Actions tab ("Run workflow").
+
+To move the page to a new data year by hand:
+
 1. Download the new ICCB Data Book spreadsheets (Tables IV-1, IV-2, IV-7, IV-8, IV-11 and II-1 to II-4) into `data/raw/`, and update the file names and expected years at the top of `scripts/build-data.py`.
 2. Rebuild the CSV files: `pip install openpyxl`, then `python3 scripts/build-data.py`.
 3. When a new Technical Appendix comes out, type its figures into `data/formula.json` by hand.
@@ -56,4 +62,4 @@ The squares round each source's share to whole squares and give any leftover squ
 
 ## Credits
 
-District boundaries are copied unchanged from the [Community College Shortfall Map](https://github.com/TroyASwanson/ComCollegeShortfallMap) (`data/geo.json` and `scripts/geo.py`, commit 1765c84). They are assembled from whole or partial US Census county shapes, so they are approximate. The Chicagoland districts need checking against ICCB's district map before launch.
+District boundaries are copied unchanged from the [Community College Shortfall Map](https://github.com/TroyASwanson/ComCollegeShortfallMap) (`data/geo.json` and `scripts/geo.py`, commit 1765c84). They are assembled from whole or partial US Census county shapes, so they are approximate. Troy checked the Chicagoland districts in Milestone 5.
