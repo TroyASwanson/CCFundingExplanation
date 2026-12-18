@@ -6,7 +6,7 @@
 
   var S = window.Squares;
   var PHONE = window.matchMedia("(max-width: 899px)");
-  var params = new URLSearchParams(location.search);
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // ------------------------------------------------------------------ data
   function csv(text) {
@@ -64,9 +64,14 @@
     document.querySelectorAll('[data-fig="unpaid"]').forEach(function (el) { el.textContent = 100 - cents; });
     document.querySelectorAll('[data-fig="full"]').forEach(function (el) { el.textContent = millions(ra.full_funding_amount); });
     document.querySelectorAll('[data-fig="paid"]').forEach(function (el) { el.textContent = millions(ra.base_operating_appropriation); });
+    document.querySelectorAll('[data-fig="full-m"]').forEach(function (el) { el.textContent = millions(ra.full_funding_amount); });
+    document.querySelectorAll('[data-fig="paid-m"]').forEach(function (el) { el.textContent = millions(ra.base_operating_appropriation); });
+    document.querySelectorAll('[data-fig="gap-m"]').forEach(function (el) { el.textContent = millions(ra.necessary_rate_adjustment); });
     var path = document.querySelector("#il-clip path");
     var y = fillLine(polygonFromPath(path.getAttribute("d")), share);
     document.getElementById("il-fill").setAttribute("y", y.toFixed(1));
+    // Steps 11 and 12 reuse the outline: the fill slides up to the same line
+    document.getElementById("gap-fill").style.setProperty("--fill-y", y.toFixed(1) + "px");
     // Centre the "22 cents budgeted" label in the filled part
     var part = below(polygonFromPath(path.getAttribute("d")), y), cx = 0, cy = 0, a6 = 0;
     for (var i = 0; i < part.length; i++) {
@@ -74,7 +79,7 @@
       a6 += cr * 3; cx += (p[0] + q[0]) * cr; cy += (p[1] + q[1]) * cr;
     }
     cx /= a6; cy /= a6;
-    [["il-paid", -14], ["il-paid-1", 12], ["il-paid-2", 32]].forEach(function (t) {
+    [["il-paid", -14], ["il-paid-1", 12], ["il-paid-2", 32], ["gap-paid", -4], ["gap-paid-1", 16]].forEach(function (t) {
       var el = document.getElementById(t[0]);
       el.setAttribute("x", cx.toFixed(1));
       el.setAttribute("y", (cy + t[1]).toFixed(1));
@@ -82,7 +87,12 @@
   }
 
   // ------------------------------------------------------------------ arrangements
-  function arrangements(revenue, grants) {
+  var FY25 = { title: "Every $100 of operating money, FY2025", sub: "Each square is $1 of every $100" };
+  var FORMULA = { title: "Base operating grants, FY2027", sub: "The dashed outline is the full formula amount" };
+  var Y2002 = { title: "Every $100 of revenue, 2002", sub: "Three main sources only, from IBHE" };
+  var Y2019 = { title: "Every $100 of revenue, 2019", sub: "Three main sources only, from IBHE. Shares add to 99 because of rounding" };
+
+  function arrangements(revenue, grants, history, formula) {
     var T = revenue.filter(function (r) { return r.district_no === "total"; })[0];
     var G = grants.filter(function (r) { return r.district_no === "total"; })[0];
     // Five groups (site plan, section 5)
@@ -99,6 +109,13 @@
       ["equalization", num(G.equalization)],
       ["otherstate", num(G.small_college) + num(G.city_colleges_add_on) + num(G.veterans) + num(G.performance)]
     ]);
+    // Statewide dollars for each colour, for the labels and the numbers tables
+    var amounts = {
+      property: num(T.local_taxes), tuition: num(T.tuition) + num(T.fees), state: num(T.iccb_grants),
+      base: num(G.base_operating), equalization: num(G.equalization),
+      otherstate: num(G.small_college) + num(G.city_colleges_add_on) + num(G.veterans) + num(G.performance),
+      cpprt: num(T.cpprt), other: num(T.federal) + num(T.other_state) + num(T.other)
+    };
     function fill(list) {
       var out = [];
       list.forEach(function (p) { for (var i = 0; i < p[1]; i++) out.push(p[0]); });
@@ -113,17 +130,33 @@
     };
     var all = [["property", n.property], ["tuition", n.tuition], ["base", s.base], ["equalization", s.equalization],
                ["otherstate", s.otherstate], ["cpprt", n.cpprt], ["other", n.other]];
+    // 2002 and 2019: whole-number shares as published, so no rounding step. 2019 adds to 99.
+    function year(y) {
+      var h = history.revenue_shares.years[y];
+      var list = [["property", h.local_property_taxes], ["tuition", h.tuition_and_fees], ["state", h.state]];
+      var total = h.local_property_taxes + h.tuition_and_fees + h.state;
+      if (total < 100) list.push(["rounding", 100 - total]);
+      return fill(list);
+    }
+    var ra = formula.rate_adjustment;
+    function fy25(o) { o.kind = "fy2025"; o.head = FY25; return o; }
     return {
-      counts: n, state: s,
-      three:          { want: fill(three) },
-      property:       { want: fill(three), focus: ["property"] },
-      tuition:        { want: fill(three), focus: ["tuition"] },
-      state:          { want: fill(three), focus: ["state"] },
-      base:           { want: fill(split(false, false)), focus: ["base"] },
-      equalization:   { want: fill(split(true, false)), focus: ["equalization"] },
-      "other-grants": { want: fill(split(true, true)), focus: ["base", "equalization", "otherstate"] },
-      rest:           { want: fill(all), focus: ["cpprt", "other"] },
-      full:           { want: fill(all) }
+      counts: n, state: s, amounts: amounts,
+      gapFigures: { full: ra.full_funding_amount, paid: ra.base_operating_appropriation, gap: ra.necessary_rate_adjustment },
+      three:          fy25({ want: fill(three) }),
+      property:       fy25({ want: fill(three), focus: ["property"] }),
+      tuition:        fy25({ want: fill(three), focus: ["tuition"] }),
+      state:          fy25({ want: fill(three), focus: ["state"] }),
+      base:           fy25({ want: fill(split(false, false)), focus: ["base"] }),
+      equalization:   fy25({ want: fill(split(true, false)), focus: ["equalization"] }),
+      "other-grants": fy25({ want: fill(split(true, true)), focus: ["base", "equalization", "otherstate"] }),
+      rest:           fy25({ want: fill(all), focus: ["cpprt", "other"] }),
+      full:           fy25({ want: fill(all) }),
+      formula:        { kind: "outline", outline: "formula", head: FORMULA },
+      gap:            { kind: "outline", outline: "gap", head: FORMULA },
+      y2002:          { kind: "history", year: "2002", want: year("2002"), head: Y2002 },
+      y2019:          { kind: "history", year: "2019", want: year("2019"), head: Y2019 },
+      absorb:         { kind: "history", year: "2019", want: year("2019"), focus: ["tuition"], head: Y2019, callouts: true }
     };
   }
 
@@ -134,14 +167,48 @@
     return order.map(function (c) { return { cat: c, n: counts[c], on: !arr.focus || arr.focus.indexOf(c) >= 0 }; });
   }
   function legend(el, arr) {
+    var linked = arr.kind === "fy2025" && window.Panels;
     el.innerHTML = describe(arr).map(function (d) {
       var cat = S.CATS[d.cat];
-      return '<li class="' + (d.on || d.cat === "empty" ? "" : "dim") + '"><i class="sw sq-' + d.cat + '" style="--sq:' + cat.color + '">' +
-        S.svg(cat.icon) + "</i><span>" + cat.label + " <b>" + d.n + "</b></span></li>";
+      var inner = '<i class="sw sq-' + d.cat + '" style="--sq:' + cat.color + '">' + S.svg(cat.icon) + "</i><span>" + cat.label + " <b>" + d.n + "</b></span>";
+      var cls = d.on || d.cat === "empty" || d.cat === "rounding" ? "" : "dim";
+      if (linked && cat.panel) inner = '<button type="button" class="legend-btn" data-cat="' + d.cat + '" aria-label="' + cat.label + ", " + d.n + ' squares. More about ' + cat.label.toLowerCase() + '">' + inner + "</button>";
+      return '<li class="' + cls + '">' + inner + "</li>";
     }).join("");
   }
-  function sentence(arr) {
-    return describe(arr).map(function (d) { return S.CATS[d.cat].label + " " + d.n; }).join(", ") + " out of 100.";
+  function money(v) {
+    return v >= 1e9 ? "$" + (v / 1e9).toFixed(2) + " billion" : "$" + (v / 1e6).toFixed(1) + " million";
+  }
+  // "Show the numbers": the same figures as a small table
+  function numbersTable(arr, arrs) {
+    var rows;
+    if (arr.kind === "outline") {
+      var g = arrs.gapFigures;
+      rows = [["Full formula amount", money(g.full), "100%"], ["Budgeted by the state", money(g.paid), (g.paid / g.full * 100).toFixed(1) + "%"],
+              ["Not paid by the state", money(g.gap), (g.gap / g.full * 100).toFixed(1) + "%"]];
+      return table(["", "FY2027", "Share"], rows);
+    }
+    rows = describe(arr).map(function (d) {
+      var amt = arr.kind === "fy2025" && arrs.amounts[d.cat] != null ? money(arrs.amounts[d.cat]) : "";
+      return [S.CATS[d.cat].label, d.n, amt];
+    });
+    return table(["Source", "Squares", arr.kind === "fy2025" ? "FY2025 dollars" : ""], rows);
+  }
+  function table(head, rows) {
+    var h = head.map(function (x) { return '<th scope="col">' + x + "</th>"; }).join("");
+    var b = rows.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + "</th>" + r.slice(1).map(function (c) { return '<td class="num">' + c + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    return '<table class="figures"><thead><tr>' + h + "</tr></thead><tbody>" + b + "</tbody></table>";
+  }
+  function sentence(arr, arrs) {
+    if (arr.kind === "outline") {
+      var g = arrs.gapFigures;
+      return arr.outline === "formula"
+        ? "An outline of Illinois standing for the " + money(g.full) + " the formula calls for."
+        : "The outline is filled to " + Math.round(g.paid / g.full * 100) + " percent: " + money(g.paid) + " budgeted, " + money(g.gap) + " not paid by the state.";
+    }
+    return arr.head.title + ". " + describe(arr).map(function (d) { return S.CATS[d.cat].label + " " + d.n; }).join(", ") + " out of 100.";
   }
 
   // ------------------------------------------------------------------ scroll
@@ -150,21 +217,37 @@
     var grid = new S.SquareGrid(gridEl);
     var legendEl = document.getElementById("legend");
     var desc = document.getElementById("grid-desc");
+    var panel = document.getElementById("panel");
+    var viewGrid = panel.querySelector(".view-grid"), viewOutline = panel.querySelector(".view-outline");
+    var callouts = document.getElementById("callouts");
+    var tip = document.getElementById("tip");
+    var numbersBtn = document.getElementById("numbers-btn"), numbers = document.getElementById("numbers");
     var steps = Array.prototype.slice.call(document.querySelectorAll("#steps .step[data-state]"));
-    var current = null;
+    var current = null, arr = null;
 
     function columns() {
-      var forced = parseInt(params.get("grid"), 10); // ?grid=10 to compare layouts on a phone
-      grid.setColumns(PHONE.matches ? (forced === 10 ? 10 : 5) : 10);
-      document.body.classList.toggle("grid-10", PHONE.matches && forced === 10);
+      grid.setColumns(PHONE.matches ? 5 : 10); // 5 x 20 on phones (site plan, section 6)
     }
     function activate(step) {
       if (!step || step === current) return;
       current = step;
-      var arr = arrs[step.dataset.state];
-      grid.show(arr.want, arr.focus);
-      legend(legendEl, arr);
-      desc.textContent = sentence(arr);
+      arr = arrs[step.dataset.state];
+      hideTip();
+      document.getElementById("ptitle").textContent = arr.head.title;
+      document.getElementById("psub").textContent = arr.head.sub;
+      var outline = arr.kind === "outline";
+      viewGrid.hidden = outline;
+      viewOutline.hidden = !outline;
+      if (outline) {
+        viewOutline.className = "panel-body view-outline show-" + arr.outline;
+      } else {
+        grid.show(arr.want, arr.focus);
+        legend(legendEl, arr);
+      }
+      callouts.hidden = !arr.callouts;
+      panel.classList.toggle("has-callouts", !!arr.callouts);
+      desc.textContent = sentence(arr, arrs);
+      if (!numbers.hidden) numbers.innerHTML = numbersTable(arr, arrs);
       steps.forEach(function (s) { s.classList.toggle("on", s === step); });
     }
 
@@ -183,6 +266,80 @@
     window.addEventListener("resize", onScroll);
     PHONE.addEventListener ? PHONE.addEventListener("change", columns) : PHONE.addListener(columns);
 
+    // Hover over a square, or tap it, to highlight its source and see its share and amount
+    var tipCat = null;
+    function showTip(cell) {
+      var c = cell.cat;
+      if (!c || c === "empty" || c === "rounding") return hideTip();
+      var cat = S.CATS[c], count = arr.want.filter(function (x) { return x === c; }).length;
+      var text = "<b>" + cat.label + "</b><br>" + count + " of 100 squares";
+      if (arr.kind === "fy2025" && arrs.amounts[c] != null) text += " · " + money(arrs.amounts[c]) + " statewide, FY2025";
+      if (arr.kind === "history") text += " in " + arr.year;
+      if (arr.kind === "fy2025" && cat.panel && window.Panels) text += '<br><button type="button" class="linkish" data-cat="' + c + '">More about ' + cat.label.toLowerCase() + "</button>";
+      tip.innerHTML = text;
+      tip.hidden = false;
+      gridEl.classList.add("hl");
+      grid.cells.forEach(function (q) { q.classList.toggle("match", q.cat === c); });
+      // Place the label above the square, or below it near the top, kept inside the panel
+      var box = panel.getBoundingClientRect(), r = cell.getBoundingClientRect();
+      var half = Math.min(tip.offsetWidth, box.width - 16) / 2;
+      var x = Math.min(Math.max(r.left - box.left + r.width / 2, half + 8), box.width - half - 8);
+      var above = r.top - box.top > tip.offsetHeight + 16;
+      tip.classList.toggle("below", !above);
+      tip.style.left = x + "px";
+      tip.style.top = (above ? r.top - box.top : r.bottom - box.top) + "px";
+      tipCat = c;
+    }
+    function hideTip() {
+      tip.hidden = true;
+      tipCat = null;
+      gridEl.classList.remove("hl");
+    }
+    gridEl.addEventListener("pointerover", function (e) {
+      var cell = e.target.closest(".sq");
+      if (cell && e.pointerType === "mouse") showTip(cell);
+    });
+    gridEl.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
+    gridEl.addEventListener("click", function (e) {
+      var cell = e.target.closest(".sq");
+      if (!cell) return;
+      var c = cell.cat, cat = S.CATS[c];
+      // Mouse: a click opens that source's detail panel. Touch: a tap shows the label first.
+      if (matchMedia("(hover: hover)").matches && arr.kind === "fy2025" && cat && cat.panel && window.Panels) {
+        window.Panels.openFor(c);
+      } else if (tipCat === c) {
+        hideTip();
+      } else {
+        showTip(cell);
+      }
+    });
+    function openCat(e) {
+      var b = e.target.closest("[data-cat]");
+      if (b && window.Panels) window.Panels.openFor(b.dataset.cat, b);
+    }
+    tip.addEventListener("click", openCat);
+    legendEl.addEventListener("click", openCat);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+
+    numbersBtn.addEventListener("click", function () {
+      var open = numbers.hidden;
+      numbers.hidden = !open;
+      numbersBtn.setAttribute("aria-expanded", open);
+      numbersBtn.textContent = open ? "Hide the numbers" : "Show the numbers";
+      if (open) numbers.innerHTML = numbersTable(arr, arrs);
+    });
+
+    // The 2002 and 2019 cards have a button that jumps between the two years
+    document.querySelectorAll("[data-goto]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = document.getElementById(b.dataset.goto);
+        var line = window.innerHeight * (PHONE.matches ? 0.72 : 0.5);
+        window.scrollBy({ top: t.getBoundingClientRect().top - line + 40, behavior: REDUCED.matches ? "auto" : "smooth" });
+        t.querySelector("h2").setAttribute("tabindex", "-1");
+        t.querySelector("h2").focus({ preventScroll: true });
+      });
+    });
+
     columns();
     gridEl.classList.add("no-anim");
     document.body.classList.add("js-story");
@@ -197,10 +354,11 @@
   Promise.all([
     get("data/formula.json"),
     get("data/revenue.csv", csv),
-    get("data/state-grants.csv", csv)
+    get("data/state-grants.csv", csv),
+    get("data/history.json")
   ]).then(function (d) {
     hook(d[0]);
-    start(arrangements(d[1], d[2]));
+    start(arrangements(d[1], d[2], d[3], d[0]));
   }).catch(function (err) {
     // Without the data the page still reads as an article.
     if (window.console) console.error("Could not load the data files:", err);

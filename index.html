@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +35,13 @@
         <p class="cents" aria-hidden="true"><span data-fig="cents">22</span>¢</p>
         <h1 id="hero-title">Illinois pays its community colleges 22 cents of every dollar its own formula says they need</h1>
         <p class="hsub">Illinois law sets a formula for what the state should pay community colleges for each credit hour they teach. For FY2027, the formula called for <span data-fig="full">$987 million</span> in base operating grants. The state budgeted <span data-fig="paid">$215 million</span>. This page explains where community college money comes from, and who makes up the difference.</p>
-        <p class="src">Source: ICCB FY2027 Operating Technical Appendix, Table 7</p>
+        <p class="src">Source: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a></p>
+        <details class="more">
+          <summary>More detail</summary>
+          <div class="more-body">
+            <ul><li>The one-year gap is $772.7 million.</li><li>ICCB closes the gap by cutting every credit-hour rate by the same percentage, 78.27% for FY2027.</li></ul><p class="src">Source: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a></p>
+          </div>
+        </details>
         <p class="hero-links"><a href="#step-2">Scroll to begin <span aria-hidden="true">↓</span></a> <a href="#step-15">Skip to the district map</a></p>
       </div>
       <figure class="ilfig">
@@ -60,15 +67,52 @@
       <h2>So where does the money come from?</h2>
       <p>Picture every $100 a community college spends to run its classes and buildings as 100 squares. Scroll to see who pays for them.</p>
     </div>
-    <div class="stage" aria-hidden="false">
-      <div class="panel">
+    <div class="stage">
+      <div class="panel" id="panel">
         <p class="ptitle" id="ptitle">Every $100 of operating money, FY2025</p>
-        <p class="psub">Each square is $1 of every $100</p>
-        <div class="panel-body">
-          <div class="grid" id="grid" role="img" aria-labelledby="ptitle grid-desc"></div>
-          <ul class="legend" id="legend"></ul>
+        <p class="psub" id="psub">Each square is $1 of every $100</p>
+        <div class="panel-body view-grid">
+          <div class="grid-wrap">
+            <div class="grid" id="grid" role="img" aria-labelledby="ptitle grid-desc"></div>
+          </div>
+          <div class="side">
+            <ul class="legend" id="legend"></ul>
+            <ul class="callouts" id="callouts" hidden>
+              <li><b>Tuition and fees up 65%</b> after inflation, 2004 to 2020</li>
+              <li><b>68% of instructors</b> are part-time, fall 2023</li>
+              <li><b>Mental health support, libraries and tutoring</b> stretched thin or cut</li>
+            </ul>
+          </div>
         </div>
+        <div class="panel-body view-outline" hidden>
+          <svg class="gapfig" viewBox="0 0 316 562" role="img" aria-labelledby="ptitle grid-desc">
+            <defs>
+              <clipPath id="gap-clip"><path d="M4.0,237.1L5.7,251.3L11.3,262.1L9.2,267.8L14.7,274.1L15.0,281.7L29.8,295.1L32.0,300.3L35.6,301.1L43.0,312.2L59.4,324.0L64.8,332.5L67.7,346.0L65.3,349.2L71.9,365.8L75.2,368.0L78.2,367.4L85.6,358.1L100.8,362.9L111.1,370.0L110.9,374.4L103.8,382.7L106.0,393.8L100.2,401.7L97.5,412.2L91.7,420.8L92.8,433.6L113.2,453.3L115.5,453.4L120.0,458.5L124.4,458.2L125.0,460.2L122.0,462.2L124.7,467.4L127.5,467.9L132.2,464.5L135.7,469.2L145.0,474.5L145.6,479.7L149.4,479.9L151.9,483.5L157.1,485.7L157.7,492.4L159.9,495.2L156.6,497.8L157.2,501.3L164.3,515.3L163.2,520.3L159.4,521.4L156.9,526.3L161.4,531.0L161.3,534.9L167.9,546.3L167.6,550.9L176.1,555.5L177.0,553.4L173.5,549.8L176.7,548.6L183.6,557.9L186.6,556.7L182.8,552.2L183.6,548.1L190.7,537.4L198.0,532.0L211.5,536.0L230.0,547.0L238.0,547.6L240.7,539.9L233.6,526.6L236.7,516.2L241.5,512.5L245.7,514.4L250.5,510.2L266.9,507.6L268.5,504.3L263.0,497.4L261.1,488.6L264.1,483.6L268.8,480.6L271.0,475.0L267.9,474.5L267.5,472.2L270.2,472.6L266.7,466.2L272.4,465.4L268.6,462.8L272.4,457.2L271.0,449.9L275.7,448.2L275.2,444.2L279.0,440.3L275.1,435.1L274.3,430.1L276.5,430.9L278.8,426.0L280.3,428.1L282.5,425.1L284.5,427.4L288.0,418.7L292.7,413.5L293.4,407.4L299.9,403.7L302.3,390.9L308.1,387.2L312.0,380.6L307.7,368.7L310.6,359.4L305.7,356.0L305.9,349.2L301.5,344.5L300.7,339.3L305.9,333.0L303.3,326.7L305.5,321.2L309.2,320.1L309.8,84.1L309.2,80.0L303.2,70.3L297.7,47.3L288.6,34.2L285.8,24.9L288.6,5.7L70.8,4.0L70.8,8.1L76.7,11.0L87.8,21.7L87.0,27.0L91.2,33.4L104.1,39.7L107.5,43.1L109.3,54.0L106.2,73.7L95.8,82.0L93.8,95.8L84.7,102.5L74.7,103.6L70.1,108.4L55.1,109.3L48.9,112.7L45.2,111.5L40.0,113.3L34.8,131.0L40.3,138.3L44.0,139.0L47.4,145.2L46.1,162.6L36.4,172.4L34.2,187.7L29.5,191.0L24.4,191.0L15.8,194.7L12.3,200.7L15.3,203.8L14.6,215.5L9.2,218.6Z"/></clipPath>
+              <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#CFCBC8" stroke-width="5"/></pattern>
+            </defs>
+            <g clip-path="url(#gap-clip)">
+              <rect class="gap-hatch" x="0" y="0" width="316" height="562" fill="url(#hatch)"/>
+              <rect class="gap-fill" id="gap-fill" x="0" y="0" width="316" height="562"/>
+            </g>
+            <path d="M4.0,237.1L5.7,251.3L11.3,262.1L9.2,267.8L14.7,274.1L15.0,281.7L29.8,295.1L32.0,300.3L35.6,301.1L43.0,312.2L59.4,324.0L64.8,332.5L67.7,346.0L65.3,349.2L71.9,365.8L75.2,368.0L78.2,367.4L85.6,358.1L100.8,362.9L111.1,370.0L110.9,374.4L103.8,382.7L106.0,393.8L100.2,401.7L97.5,412.2L91.7,420.8L92.8,433.6L113.2,453.3L115.5,453.4L120.0,458.5L124.4,458.2L125.0,460.2L122.0,462.2L124.7,467.4L127.5,467.9L132.2,464.5L135.7,469.2L145.0,474.5L145.6,479.7L149.4,479.9L151.9,483.5L157.1,485.7L157.7,492.4L159.9,495.2L156.6,497.8L157.2,501.3L164.3,515.3L163.2,520.3L159.4,521.4L156.9,526.3L161.4,531.0L161.3,534.9L167.9,546.3L167.6,550.9L176.1,555.5L177.0,553.4L173.5,549.8L176.7,548.6L183.6,557.9L186.6,556.7L182.8,552.2L183.6,548.1L190.7,537.4L198.0,532.0L211.5,536.0L230.0,547.0L238.0,547.6L240.7,539.9L233.6,526.6L236.7,516.2L241.5,512.5L245.7,514.4L250.5,510.2L266.9,507.6L268.5,504.3L263.0,497.4L261.1,488.6L264.1,483.6L268.8,480.6L271.0,475.0L267.9,474.5L267.5,472.2L270.2,472.6L266.7,466.2L272.4,465.4L268.6,462.8L272.4,457.2L271.0,449.9L275.7,448.2L275.2,444.2L279.0,440.3L275.1,435.1L274.3,430.1L276.5,430.9L278.8,426.0L280.3,428.1L282.5,425.1L284.5,427.4L288.0,418.7L292.7,413.5L293.4,407.4L299.9,403.7L302.3,390.9L308.1,387.2L312.0,380.6L307.7,368.7L310.6,359.4L305.7,356.0L305.9,349.2L301.5,344.5L300.7,339.3L305.9,333.0L303.3,326.7L305.5,321.2L309.2,320.1L309.8,84.1L309.2,80.0L303.2,70.3L297.7,47.3L288.6,34.2L285.8,24.9L288.6,5.7L70.8,4.0L70.8,8.1L76.7,11.0L87.8,21.7L87.0,27.0L91.2,33.4L104.1,39.7L107.5,43.1L109.3,54.0L106.2,73.7L95.8,82.0L93.8,95.8L84.7,102.5L74.7,103.6L70.1,108.4L55.1,109.3L48.9,112.7L45.2,111.5L40.0,113.3L34.8,131.0L40.3,138.3L44.0,139.0L47.4,145.2L46.1,162.6L36.4,172.4L34.2,187.7L29.5,191.0L24.4,191.0L15.8,194.7L12.3,200.7L15.3,203.8L14.6,215.5L9.2,218.6Z" class="il-line"/>
+            <g class="gap-labels-formula">
+              <text x="150" y="250" text-anchor="middle" class="il-mid" data-fig="full-m">$987 million</text>
+              <text x="150" y="282" text-anchor="middle" class="il-sub">what the formula</text>
+              <text x="150" y="306" text-anchor="middle" class="il-sub">says the state</text>
+              <text x="150" y="330" text-anchor="middle" class="il-sub">should pay</text>
+            </g>
+            <g class="gap-labels-gap">
+              <text x="150" y="200" text-anchor="middle" class="il-mid"><tspan data-fig="gap-m">$773 million</tspan></text>
+              <text x="150" y="230" text-anchor="middle" class="il-sub">not paid by the state</text>
+              <text id="gap-paid" x="200" y="440" text-anchor="middle" class="il-small"><tspan data-fig="paid-m">$215 million</tspan></text>
+              <text id="gap-paid-1" x="200" y="460" text-anchor="middle" class="il-small">budgeted</text>
+            </g>
+          </svg>
+        </div>
+        <p class="numbers-link js-only"><button type="button" class="linkish" id="numbers-btn" aria-expanded="false" aria-controls="numbers">Show the numbers</button></p>
+        <div id="numbers" hidden></div>
         <p class="sr-only" id="grid-desc" aria-live="polite"></p>
+        <div class="tip" id="tip" role="status" hidden></div>
       </div>
     </div>
     <div class="steps" id="steps">
@@ -77,83 +121,187 @@
           <h2 id="step-2-title">Three sources pay most of the bill</h2>
           <p>In FY2025, Illinois’s 39 community college districts took in $2.36 billion to run their colleges. Three sources paid about 91% of it: local property taxes, tuition and fees paid by students, and state grants through the Illinois Community College Board (ICCB). The mix differs a lot from district to district.</p>
           <p class="key-number">Local property taxes 46.2%, tuition and fees 31.7%, state ICCB grants 13.6%</p>
-          <p class="src">Source: ICCB Data Book, Table IV-11, FY2025</p>
+          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <ul><li>The other 8.5% is the personal property replacement tax (2.0%), other income (6.2%), and small amounts of other state and federal money (0.2%).</li><li>Operating revenue covers the Education Fund and the Operations and Maintenance Fund. It leaves out restricted grants, such as adult education, and capital money for buildings.</li></ul><p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-3" data-state="property" aria-labelledby="step-3-title">
           <p class="step-count">Step 3 of 16 · How funding works</p>
           <h2 id="step-3-title">Local property taxes</h2>
           <p>Each community college district levies its own property tax, set by its elected board of trustees. Property taxes are the largest source statewide, $1.09 billion, and the largest in 24 of 39 districts. But a district can raise only what its property base allows, and in much of the state the growth of the levy is capped by law.</p>
+          <p>Local property taxes are part of why community colleges cost students less than other colleges and universities.</p>
           <p class="key-number">$1.09 billion (46.2%). Largest source in 24 of 39 districts</p>
-          <p class="src">Source: ICCB Data Book, Table IV-11, FY2025</p>
+          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <dl><dt>What it is</dt><dd>A tax on homes, businesses and land inside the college district.</dd><dt>How it’s calculated</dt><dd>The district’s tax rate times the equalized assessed value (EAV) of property in the district. Statewide EAV is about $457 billion, and the statewide average community college tax rate is about 24 cents per $100 of EAV.</dd><dt>Who decides</dt><dd>The board of trustees sets the levy. State law limits how fast it can grow. Under the Property Tax Extension Limitation Law (PTELL), districts in Cook, DuPage, Kane, Lake, McHenry and Will counties, and in counties whose voters adopted it, can raise their total levy by no more than 5% or the rate of inflation, whichever is lower. New construction and voter-approved increases are exceptions.</dd><dt>Range</dt><dd>From 16.7% of revenue at Illinois Eastern to 65.7% at Oakton. City Colleges of Chicago gets 50.7%.</dd></dl><p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 14</a>; <a href="#src-idor-ptell">Illinois Department of Revenue, PTELL guide</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-4" data-state="tuition" aria-labelledby="step-4-title">
           <p class="step-count">Step 4 of 16 · How funding works</p>
           <h2 id="step-4-title">Tuition and fees</h2>
           <p>Students paid $748 million in tuition and fees in FY2025, nearly a third of operating revenue. The average district charged about $160 per credit hour, so a full-time student taking 30 credit hours a year pays about $4,800. In 12 districts, students pay more than any other source.</p>
           <p class="key-number">$748 million (31.7%). Largest source in 12 of 39 districts</p>
-          <p class="src">Source: ICCB Data Book, Tables IV-11 and IV-8, FY2025</p>
+          <p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a>; <a href="#src-iccb-iv-8-fy2025">ICCB Data Book, Table IV-8, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <dl><dt>What it is</dt><dd>Tuition charged per credit hour, plus fees.</dd><dt>How it’s calculated</dt><dd>The rate per credit hour times the hours students take.</dd><dt>Who decides</dt><dd>Each board of trustees sets its own rates.</dd><dt>Link to the formula</dt><dd>The state formula subtracts a statewide average tuition and fee amount from the cost of each credit hour. In effect, the formula assumes students pay a set share before the state pays anything.</dd><dt>Range</dt><dd>From $132 per credit hour at Southwestern to $204 at Highland. The average across districts is $160.42.</dd></dl><p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a>; <a href="#src-iccb-iv-8-fy2025">ICCB Data Book, Table IV-8, FY2025</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-5" data-state="state" aria-labelledby="step-5-title">
           <p class="step-count">Step 5 of 16 · How funding works</p>
           <h2 id="step-5-title">State funding</h2>
           <p>The state is the smallest of the three main sources. It paid $320 million in ICCB grants in FY2025, 13.6% of operating revenue. The money comes as several grants, each with its own rules. Some follow enrollment, some help districts with less property wealth, and some are fixed amounts written into the budget.</p>
           <p class="key-number">$320 million (13.6%)</p>
-          <p class="src">Source: ICCB Data Book, Table IV-11, FY2025</p>
+          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <dl><dt>What it is</dt><dd>Unrestricted operating grants from the state, through ICCB.</dd><dt>Who decides</dt><dd>The governor proposes a budget, the General Assembly sets the appropriation, and ICCB divides it among districts by formula.</dd><dt>Amount</dt><dd>For FY2027, unrestricted grants total $316.1 million, out of $444.7 million in state general funds for community colleges. The other $128.6 million is restricted to specific programs, such as adult education and workforce training.</dd><dt>Trend</dt><dd>ICCB operating grants were $278.8 million in FY2015. They fell to $74.1 million in FY2016, during the state budget impasse. They were $303.6 million in FY2025, about 9% above FY2015 before inflation.</dd></dl><p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a>; <a href="#src-iccb-iv-2-fy2015-fy2025">ICCB Data Book, Table IV-2, FY2015 to FY2025</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Appropriation Summary</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-6" data-state="base" aria-labelledby="step-6-title">
           <p class="step-count">Step 6 of 16 · How funding works</p>
           <h2 id="step-6-title">Base operating grant</h2>
           <p>The base operating grant is the state’s main grant: $206 million in FY2025, two-thirds of state operating grants. It pays colleges a set amount for each credit hour students complete, with different rates for six categories of courses. Because it follows credit hours, colleges with falling enrollment also lose state money.</p>
           <p class="key-number">$206.2 million, 67% of state operating grants</p>
-          <p class="src">Source: ICCB Data Book, Table IV-7, FY2025</p>
+          <p class="src">Source: <a href="#src-iccb-iv-7-fy2025">ICCB Data Book, Table IV-7, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <dl><dt>What it is</dt><dd>Unrestricted state money paid per credit hour.</dd><dt>How it’s calculated</dt><dd><ol><li>Start with the cost of teaching a credit hour in each of six course categories. This uses each college’s reported instructional costs, plus a share of costs like student services, academic support, maintenance and administration, adjusted for two years of inflation.</li><li>Subtract statewide average tuition and fees per credit hour.</li><li>Subtract local property tax revenue per credit hour, $250.34 for FY2027.</li><li>Multiply by each college’s funded credit hours. That’s the higher of its certified hours from two years earlier or its three-year average.</li><li>If the appropriation is short, cut every rate by the same percentage. For FY2027 the cut was 78.27%.</li></ol></dd><dt>Who decides</dt><dd>ICCB runs the formula. The General Assembly’s appropriation sets the size of the cut.</dd><dt>Amount</dt><dd>$206.2 million in FY2025. $214.5 million appropriated for FY2027.</dd><dt>Trend</dt><dd>Statewide full-time-equivalent enrollment fell from 243,149 in FY2011 to 147,019 in FY2024, a 40% drop, which shrinks credit hours.</dd></dl><p class="src">Sources: <a href="#src-iccb-iv-7-fy2025">ICCB Data Book, Table IV-7, FY2025</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 5</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a>; <a href="#src-iccb-iv-1-fy2011-fy2024">ICCB Data Book, Table IV-1, FY2011 to FY2024</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-7" data-state="equalization" aria-labelledby="step-7-title">
           <p class="step-count">Step 7 of 16 · How funding works</p>
           <h2 id="step-7-title">Equalization grant</h2>
           <p>A district with little property wealth can’t raise as much from local taxes, even with a high tax rate. The equalization grant adds state money for districts whose local tax revenue per student falls below a set level. In FY2025 it paid $81.6 million to 30 districts. Because the state underfunds it, the level is set lower than the formula calls for.</p>
           <p class="key-number">$81.6 million to 30 districts</p>
-          <p class="src">Source: ICCB Data Book, Table IV-7, FY2025</p>
+          <p class="src">Source: <a href="#src-iccb-iv-7-fy2025">ICCB Data Book, Table IV-7, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <dl><dt>What it is</dt><dd>A state grant to reduce gaps in local property tax revenue per student between districts.</dd><dt>How it’s calculated</dt><dd>ICCB sets a threshold of expected local tax revenue per full-time-equivalent student, $8,464 for FY2027. The local tax base counts property value plus the personal property replacement tax. Districts below the threshold qualify for a grant.</dd><dt>Underfunding</dt><dd>For FY2027 the threshold was cut to 83.1% of its calculated level, to $7,037. That shrinks grants and narrows who qualifies.</dd><dt>Minimum</dt><dd>Since 1998, every qualifying district gets at least $50,000. In FY2025, 9 of the 30 districts got only the minimum.</dd><dt>City Colleges of Chicago</dt><dd>It received over $16 million in equalization in FY2002, and none from FY2006 on. A separate City Colleges grant (step 8) partly replaced it.</dd><dt>Who decides</dt><dd>The threshold formula is set in state law and run by ICCB. The appropriation sets the proration.</dd><dt>Amount</dt><dd>$81.6 million in FY2025. $84.9 million appropriated for FY2027.</dd></dl><p class="src">Sources: <a href="#src-iccb-iv-7-fy2025">ICCB Data Book, Table IV-7, FY2025</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 14</a>; <a href="#src-civic-federation-cc-finances">Civic Federation, An Examination of the Finances of Illinois Community Colleges</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-8" data-state="other-grants" aria-labelledby="step-8-title">
           <p class="step-count">Step 8 of 16 · How funding works</p>
           <h2 id="step-8-title">Other state grants</h2>
-          <p>Several smaller grants serve specific purposes. City Colleges of Chicago receives its own grant, $15.2 million in FY2025. Others reimburse tuition waivers for veterans and National Guard members, help small colleges, and reward performance.</p>
-          <p class="key-number">$19.2 million combined (City Colleges, veterans, small college, performance)</p>
-          <p class="src">Source: ICCB Data Book, Table IV-7, FY2025</p>
+          <p>Several smaller grants serve specific purposes. City Colleges of Chicago receives its own grant, $15.2 million in FY2025. Others reimburse tuition waivers for veterans and National Guard members, help small colleges, and reward performance. Career and technical education receives $19 million more through a separate grant.</p>
+          <p class="key-number">$19.2 million combined in FY2025 (City Colleges, veterans, small college, performance)</p>
+          <p class="src">Source: <a href="#src-iccb-iv-7-fy2025">ICCB Data Book, Table IV-7, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <div class="table-scroll"><table class="figures"><thead><tr><th scope="col">Grant</th><th scope="col">What it does</th><th scope="col">FY2025</th><th scope="col">FY2027 appropriation</th></tr></thead><tbody><tr><th scope="row">City Colleges of Chicago</th><td>A set grant to City Colleges, which has received no equalization since FY2006</td><td class="num">$15.2 million</td><td class="num">$15.8 million</td></tr><tr><th scope="row">Veterans and National Guard</th><td>Repays colleges for state-required tuition waivers, based on claims filed with the Illinois Student Assistance Commission</td><td class="num">$3.1 million</td><td class="num">$3.2 million</td></tr><tr><th scope="row">Small college</th><td>A flat amount for districts with 2,500 or fewer full-time-equivalent students. 20 districts received it in FY2025</td><td class="num">$0.5 million</td><td class="num">$0.5 million</td></tr><tr><th scope="row">Performance-based funding</th><td>A small grant tied to student outcomes</td><td class="num">$0.4 million</td><td class="num">$0.4 million</td></tr><tr><th scope="row">Career and technical education formula</th><td>Supports job-training programs. Restricted to that use</td><td>Not in Table IV-7</td><td class="num">$19.0 million</td></tr></tbody></table></div><p class="src">Sources: <a href="#src-iccb-iv-7-fy2025">ICCB Data Book, Table IV-7, FY2025</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Appropriation Summary</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-9" data-state="rest" aria-labelledby="step-9-title">
           <p class="step-count">Step 9 of 16 · How funding works</p>
           <h2 id="step-9-title">Replacement tax, federal and other income</h2>
-          <p>The last 8% comes from smaller sources. The largest is a state replacement tax on business income that replaced a local tax on business property in 1979. Community colleges received $48 million from it in FY2025. Other income adds 6%. Federal money barely appears in operating funds, because most federal student aid, such as Pell grants, reaches colleges as tuition.</p>
-          <p class="key-number">Replacement tax $48.2 million (2.0%). Other income $147.3 million (6.2%)</p>
-          <p class="src">Source: ICCB Data Book, Table IV-11, FY2025</p>
+          <p>The last 8% comes from smaller sources. The largest is a state replacement tax. Illinois once let local governments tax business equipment and other personal property. When that tax was abolished, the state created a replacement tax on business income in 1979 and passes it to local governments, including community colleges, which received $48 million in FY2025.</p>
+          <p>Other income adds 6%. Federal money barely appears in operating funds. Most federal student aid, such as Pell grants, reaches colleges as tuition paid by students, so it is counted in step 4.</p>
+          <p class="key-number">Replacement tax $48.2 million (2.0%). Other income $147.3 million (6.2%). Other state $4.1 million (0.2%). Federal $1.5 million (0.1%)</p>
+          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <h3>Replacement tax</h3><dl><dt>What it is</dt><dd>A state-collected tax passed to local governments to replace the old personal property tax.</dd><dt>Who pays</dt><dd>Corporations pay 2.5% of net Illinois income. Partnerships, trusts and S corporations pay 1.5%, and public utilities pay 0.8% of invested capital.</dd><dt>How it’s divided</dt><dd>51.65% goes to Cook County taxing districts and 48.35% to the rest of the state. Each district’s share is based on its personal property tax collections in 1976 (Cook) or 1977 (other counties).</dd><dt>Link to equalization</dt><dd>ICCB counts it as part of a district’s local tax base.</dd><dt>Trend</dt><dd>Because it taxes business income, it rises and falls with the economy.</dd></dl><p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a>; <a href="#src-idor-cpprt">Illinois Department of Revenue, Personal Property Replacement Tax</a></p><h3>Federal and other income</h3><dl><dt>What it is</dt><dd>Income such as investments and sales and services, plus small state and federal amounts.</dd></dl><p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+            </div>
+          </details>
         </article>
         <article class="step card" id="step-10" data-state="full" aria-labelledby="step-10-title">
           <p class="step-count">Step 10 of 16 · The full picture</p>
           <h2 id="step-10-title">The full picture</h2>
           <p>Put together, here is where each operating dollar comes from. Local property taxes pay 46 cents, students pay 32 cents, state grants pay 14 cents, the replacement tax pays 2 cents and other sources pay 6 cents.</p>
+          <p><span class="js-only">Click or tap any colour to learn more.</span></p>
           <p class="key-number">$2.36 billion total operating revenue</p>
-          <p class="src">Source: ICCB Data Book, Table IV-11, FY2025</p>
+          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <div class="table-scroll"><table class="figures"><thead><tr><th scope="col">Source</th><th scope="col">FY2025</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Local property taxes</th><td class="num">$1,089 million</td><td class="num">46.2%</td></tr><tr><th scope="row">Tuition and fees</th><td class="num">$748 million</td><td class="num">31.7%</td></tr><tr><th scope="row">State ICCB grants</th><td class="num">$320 million</td><td class="num">13.6%</td></tr><tr><th scope="row">Replacement tax</th><td class="num">$48 million</td><td class="num">2.0%</td></tr><tr><th scope="row">Other income</th><td class="num">$147 million</td><td class="num">6.2%</td></tr><tr><th scope="row">Other state and federal</th><td class="num">$6 million</td><td class="num">0.2%</td></tr><tr><th scope="row">Total</th><td class="num">$2,358 million</td><td class="num">100%</td></tr></tbody></table></div><p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+            </div>
+          </details>
         </article>
-        <article class="step card" id="step-11" data-state="full" aria-labelledby="step-11-title">
+        <article class="step card" id="step-11" data-state="formula" aria-labelledby="step-11-title">
           <p class="step-count">Step 11 of 16 · Underfunding</p>
           <h2 id="step-11-title">What the formula says</h2>
-          <p class="placeholder">Step text comes in milestone 4.</p>
+          <p>The state’s formula starts with what it actually costs to teach a credit hour, using each college’s reported costs. It subtracts what students are expected to pay in tuition and fees, and what local property taxes are expected to cover. What’s left is meant to be the state’s share. For FY2027, that share came to $987 million.</p>
+          <p class="key-number">$987.2 million full formula amount, FY2027</p>
+          <p class="src">Source: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <ul><li>The local tax deduction is $250.34 per credit hour for FY2027.</li><li>Cost figures are two years old, so ICCB adjusts them for inflation using the Higher Education Price Index and similar benchmarks.</li></ul><p class="src">Sources: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 5</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix</a></p>
+            </div>
+          </details>
         </article>
-        <article class="step card" id="step-12" data-state="full" aria-labelledby="step-12-title">
+        <article class="step card" id="step-12" data-state="gap" aria-labelledby="step-12-title">
           <p class="step-count">Step 12 of 16 · Underfunding</p>
           <h2 id="step-12-title">What colleges actually get</h2>
-          <p class="placeholder">Step text comes in milestone 4.</p>
+          <p>When the state appropriates less than the full amount, ICCB cuts every credit-hour rate by the same percentage. For FY2027 the cut was 78.27%. The formula called for $987.2 million, and the state provided $214.5 million. That leaves a $772.7 million gap in a single year.</p>
+          <p class="key-number">$772.7 million gap, FY2027</p>
+          <p class="src">Source: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <ul><li>The gap has grown. The base operating shortfall was $98 million in FY2010 and $637 million in FY2021 (Partnership for College Completion, p. 13).</li><li>The equalization threshold is also cut, to 83.1% of its calculated level (step 7). Equalization has been underfunded by about $80 million a year on average (Partnership for College Completion, p. 15).</li></ul><p class="src">Sources: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a>; <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 14</a>; <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024)</a></p>
+            </div>
+          </details>
         </article>
-        <article class="step card" id="step-13" data-state="full" aria-labelledby="step-13-title">
+        <article class="step card" id="step-13" data-state="y2002" aria-labelledby="step-13-title">
           <p class="step-count">Step 13 of 16 · Underfunding</p>
-          <h2 id="step-13-title">Then and now</h2>
-          <p class="placeholder">Step text comes in milestone 4.</p>
+          <h2 id="step-13-title">Then and now: 2002</h2>
+          <p>Counting the three main sources, in 2002 the state provided 27% of Illinois community colleges’ revenue. Students paid 31% through tuition and fees, and local property taxes paid 42%.</p>
+          <p class="key-number">State share of revenue: 27% in 2002</p>
+          <p class="src">Source: <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024), Figure 5, p. 10, from IBHE</a></p>
+          <p class="year-switch js-only"><button type="button" class="btn" data-goto="step-13b">Show 2019 <span aria-hidden="true">→</span></button></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <ul><li>These shares count only three sources: the state, tuition and fees, and local property taxes. They come from the Illinois Board of Higher Education and are measured differently from the FY2025 ICCB figures earlier on this page, so the two should not be compared directly.</li><li>In FY2002, the state appropriated $409.1 million for community colleges, including $406.4 million in state aid (Grapevine, Illinois State University).</li><li>City Colleges of Chicago received over $16 million in equalization in FY2002, and none from FY2006 on (Civic Federation).</li></ul><p class="src">Sources: <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024), Figure 5, p. 10, from IBHE</a>; <a href="#src-grapevine-fy2002">Grapevine, Illinois State University, FY2002 appropriations, Appendix A</a>; <a href="#src-civic-federation-cc-finances">Civic Federation, An Examination of the Finances of Illinois Community Colleges</a></p>
+            </div>
+          </details>
         </article>
-        <article class="step card" id="step-14" data-state="full" aria-labelledby="step-14-title">
+        <article class="step card" id="step-13b" data-state="y2019" aria-labelledby="step-13b-title">
+          <p class="step-count">Step 13 of 16 · Underfunding</p>
+          <h2 id="step-13b-title">Then and now: 2019</h2>
+          <p>By 2019 the state paid 14%. Over the same years, students’ share through tuition and fees rose from 31% to 40%, and the share from local property taxes rose from 42% to 45%.</p>
+          <p class="key-number">State share of revenue fell from 27% in 2002 to 14% in 2019</p>
+          <p class="src">Source: <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024), Figure 5, p. 10, from IBHE</a></p>
+          <p class="year-switch js-only"><button type="button" class="btn" data-goto="step-13"><span aria-hidden="true">←</span> Show 2002</button></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <ul><li>The headline uses shares of revenue, so it needs no inflation adjustment. Where dollars are compared, they’re adjusted for inflation: state general-fund appropriations fell 23%, from $469 million in FY2004 to $361 million in FY2023, in 2023 dollars (Partnership for College Completion, p. 11).</li><li>The 2019 shares add up to 99% because of rounding.</li></ul><p class="src">Sources: <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024), Figure 5, p. 10, from IBHE</a>; <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024)</a></p>
+            </div>
+          </details>
+        </article>
+        <article class="step card" id="step-14" data-state="absorb" aria-labelledby="step-14-title">
           <p class="step-count">Step 14 of 16 · Underfunding</p>
           <h2 id="step-14-title">Who absorbs the gap</h2>
-          <p class="placeholder">Step text comes in milestone 4.</p>
+          <p>When the state pays so little of its own formula, the rest falls on students and local taxpayers, or it goes unpaid. Average tuition and fees rose 65% after inflation between 2004 and 2020. About two in three community college instructors are part-time. Services students depend on, such as mental health support, libraries and tutoring centers, are stretched thin or cut.</p>
+          <p class="key-number">Average in-district tuition and fees rose from $2,610 in 2004 to $4,310 in 2020, up 65% after inflation</p>
+          <p class="src">Source: <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024)</a></p>
+          <details class="more">
+            <summary>More detail</summary>
+            <div class="more-body">
+              <ul><li>Faculty: in fall 2023, Illinois community colleges had 4,233 full-time and 8,807 part-time instructors, so 68% were part-time.</li><li>Other staff, fall 2023: 1,639 administrators, 6,867 other professional staff and 5,372 classified staff.</li><li>Average tuition and fees are $160.42 per credit hour in FY2025.</li></ul><p class="src">Sources: <a href="#src-partnership-2024">Partnership for College Completion, Exploring Equitable Funding (2024)</a>; <a href="#src-iccb-ii-1-fall2023">ICCB Data Book, Tables II-1 to II-4, fall 2023</a>; <a href="#src-iccb-iv-8-fy2025">ICCB Data Book, Table IV-8, FY2025</a></p>
+            </div>
+          </details>
         </article>
     </div>
   </div>
@@ -162,12 +310,18 @@
         <article class="step card" id="step-15" aria-labelledby="step-15-title">
           <p class="step-count">Step 15 of 16 · Your college</p>
           <h2 id="step-15-title">Find your district</h2>
-          <p class="placeholder">Step text comes in milestone 4.</p>
+          <p>Every district’s mix is different. Find your college on the map to see where its money comes from.</p>
+          <p class="key-number">The local tax share ranges from 16.7% (Illinois Eastern) to 65.7% (Oakton)</p>
+          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+          <p class="placeholder">The district map, the Chicagoland inset and the Find your college list come in milestone 5.</p>
         </article>
         <article class="step card" id="step-16" aria-labelledby="step-16-title">
           <p class="step-count">Step 16 of 16 · Action</p>
           <h2 id="step-16-title">Contact your legislators</h2>
-          <p class="placeholder">Step text comes in milestone 4.</p>
+          <p>Community college funding is decided each spring in the state budget. Tell your state senator and state representative to fully fund the community college formula.</p>
+          <p class="key-number">The state left a $772.7 million gap in FY2027</p>
+          <p class="src">Source: <a href="#src-iccb-fy2027-technical-appendix">ICCB FY2027 Operating Technical Appendix, Table 7</a></p>
+          <p class="placeholder">The Find My Legislator button comes in milestone 5.</p>
         </article>
   </div>
 
@@ -182,6 +336,15 @@
   </div>
 </main>
 
+<dialog class="detail" id="detail" aria-labelledby="detail-title">
+  <div class="detail-head">
+    <span class="grab" aria-hidden="true"></span>
+    <h2 id="detail-title"></h2>
+    <button type="button" class="close" id="detail-close" aria-label="Close">×</button>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</dialog>
+
 <footer class="foot">
   <div class="wrap">
     <p>Made by the Cook County College Teachers Union, AFT Local 1600. This page does not count visitors or use cookies.</p>
@@ -190,6 +353,7 @@
 </footer>
 <script src="js/squares.js"></script>
 <script src="js/story.js"></script>
+<script src="js/panels.js"></script>
 <script src="js/sources.js"></script>
 </body>
 </html>

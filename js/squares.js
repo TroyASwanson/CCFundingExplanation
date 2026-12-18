@@ -17,16 +17,18 @@
   // One colour per source, used the same way everywhere. Families group the state grants,
   // so a state square can change shade without moving.
   var CATS = {
-    property:     { label: "Property taxes",       color: "var(--sq-property)", icon: "house",    family: "property" },
-    tuition:      { label: "Tuition and fees",     color: "var(--sq-tuition)",  icon: "cap",      family: "tuition" },
-    state:        { label: "State grants",         color: "var(--sq-state)",    icon: "illinois", family: "state" },
-    base:         { label: "Base operating grant", color: "var(--sq-state)",    icon: "illinois", family: "state" },
-    equalization: { label: "Equalization grant",   color: "var(--sq-state-2)",  icon: "illinois", family: "state" },
-    otherstate:   { label: "Other state grants",   color: "var(--sq-state-3)",  icon: "illinois", family: "state" },
-    statelater:   { label: "Other state grants, coming up", color: "var(--sq-state)", icon: "illinois", family: "state" },
-    cpprt:        { label: "Replacement tax",      color: "var(--sq-cpprt)",    icon: "factory",  family: "cpprt" },
-    other:        { label: "Federal and other",    color: "var(--sq-other)",    icon: "star",     family: "other" },
-    empty:        { label: "Still to come",        color: "transparent",        icon: null,       family: "empty" }
+    // `panel` is the step whose detail panel explains the source (step 10: click a colour)
+    property:     { label: "Property taxes",       color: "var(--sq-property)", icon: "house",    family: "property", panel: "step-3" },
+    tuition:      { label: "Tuition and fees",     color: "var(--sq-tuition)",  icon: "cap",      family: "tuition",  panel: "step-4" },
+    state:        { label: "State grants",         color: "var(--sq-state)",    icon: "illinois", family: "state",    panel: "step-5" },
+    base:         { label: "Base operating grant", color: "var(--sq-state)",    icon: "illinois", family: "state",    panel: "step-6" },
+    equalization: { label: "Equalization grant",   color: "var(--sq-state-2)",  icon: "illinois", family: "state",    panel: "step-7" },
+    otherstate:   { label: "Other state grants",   color: "var(--sq-state-3)",  icon: "illinois", family: "state",    panel: "step-8" },
+    statelater:   { label: "Other state grants, coming up", color: "var(--sq-state)", icon: "illinois", family: "state", panel: "step-5" },
+    cpprt:        { label: "Replacement tax",      color: "var(--sq-cpprt)",    icon: "factory",  family: "cpprt",    panel: "step-9" },
+    other:        { label: "Federal and other",    color: "var(--sq-other)",    icon: "star",     family: "other",    panel: "step-9" },
+    empty:        { label: "Still to come",        color: "transparent",        icon: null,       family: "empty" },
+    rounding:     { label: "Not counted (rounding)", color: "transparent",      icon: null,       family: "empty" }
   };
 
   function svg(icon) {
@@ -108,7 +110,7 @@
       var c = want[i], cat = CATS[c];
       cell.slot = i;
       cell.style.setProperty("--sq", cat.color);
-      cell.className = "sq sq-" + c + (focus && focus.indexOf(c) < 0 && c !== "empty" ? " dim" : "");
+      cell.className = "sq sq-" + c + (focus && focus.indexOf(c) < 0 && cat.family !== "empty" ? " dim" : "");
       if (cell.icon !== cat.icon) { cell.firstChild.innerHTML = svg(cat.icon); cell.icon = cat.icon; }
       cell.cat = c;
     });
