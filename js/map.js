@@ -101,7 +101,7 @@
       " (" + (change >= 0 ? "up " : "down ") + Math.abs(change).toFixed(0) + "%).</p>" +
       sparkline(years.map(function (y) { return num(e[y]); }));
 
-    html += '<p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">Table IV-11</a>, <a href="#src-iccb-iv-7-fy2025">Table IV-7</a>, <a href="#src-iccb-iv-8-fy2025">Table IV-8</a> and <a href="#src-iccb-iv-1-fy2011-fy2024">Table IV-1</a>, ICCB Data Book. Squares are rounded to add up to 100.</p>';
+    html += '<p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">Table IV-11</a>, <a href="#src-iccb-iv-7-fy2025">Table IV-7</a>, <a href="#src-iccb-iv-8-fy2025">Table IV-8</a> and <a href="#src-iccb-iv-1-fy2012-fy2025">Table IV-1</a>, ICCB Data Book. Squares are rounded to add up to 100.</p>';
     html += '<p class="share"><a href="#district-' + id + '">Link to this district</a></p>';
     el.innerHTML = html;
 

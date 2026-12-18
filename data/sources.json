@@ -57,6 +57,19 @@
       "checked": "2026-12-18"
     },
     {
+      "id": "iccb-iv-1-fy2012-fy2025",
+      "publisher": "Illinois Community College Board",
+      "title": "Annual FTE Students, Fiscal Year 2012 Through Fiscal Year 2025",
+      "table": "Data Book Table IV-1",
+      "year": "FY2012 to FY2025",
+      "data_book": "2026 Data Book, Section IV",
+      "url": "https://www.iccb.org/wp-content/docs/databook/2026/Table%20IV-1%20%E2%80%93%20Annual%20FTE%20Students%20Fiscal%20Year%202012%20Through%20Fiscal%20Year%202025.xlsx",
+      "page": "https://www.iccb.org/divisions/research-and-analytics/2026-data-book/section-iv-financial-data-2026/",
+      "raw": "data/raw/ICCB-FY12-FY25-annual-FTE.xlsx",
+      "site_file": "data/enrollment.csv",
+      "checked": "2026-12-18"
+    },
+    {
       "id": "iccb-iv-1-fy2011-fy2024",
       "publisher": "Illinois Community College Board",
       "title": "Annual FTE Students, FY2011 through FY2024",
@@ -66,7 +79,7 @@
       "url": "https://www.iccb.org/wp-content/docs/databook/2025/Table%20IV%20Finance/Table%20IV-1%20%E2%80%93%20Annual%20FTE%20Students%20FY11-FY24.xlsx",
       "page": "https://www.iccb.org/divisions/research-and-analytics/2025-data-book/section-iv-financial-data-2025/",
       "raw": "data/raw/ICCB-FY11-FY24-annual-FTE.xlsx",
-      "site_file": "data/enrollment.csv",
+      "site_file": "data/enrollment.csv (FY2011 only)",
       "checked": "2026-12-18"
     },
     {
@@ -690,26 +703,48 @@
       "display": "243,149"
     },
     {
-      "id": "fte_fy2024",
+      "id": "fte_fy2025",
       "step": [
         6
       ],
       "label": "Full-time-equivalent students",
-      "value": 147019,
+      "value": 154348,
       "unit": "students",
-      "source": "iccb-iv-1-fy2011-fy2024",
-      "year": "FY2024"
+      "source": "iccb-iv-1-fy2012-fy2025",
+      "year": "FY2025"
+    },
+    {
+      "id": "fte_fy2022",
+      "step": [
+        6
+      ],
+      "label": "Full-time-equivalent students, the low point",
+      "value": 134101,
+      "unit": "students",
+      "source": "iccb-iv-1-fy2012-fy2025",
+      "year": "FY2022"
+    },
+    {
+      "id": "fte_recovery",
+      "step": [
+        6
+      ],
+      "label": "Change in FTE students, FY2022 to FY2025",
+      "value": 15,
+      "unit": "percent",
+      "source": "iccb-iv-1-fy2012-fy2025",
+      "year": "FY2022 to FY2025"
     },
     {
       "id": "fte_change",
       "step": [
         6
       ],
-      "label": "Change in FTE students, FY2011 to FY2024",
-      "value": -40,
+      "label": "Change in FTE students, FY2011 to FY2025",
+      "value": -37,
       "unit": "percent",
-      "source": "iccb-iv-1-fy2011-fy2024",
-      "year": "FY2011 to FY2024"
+      "source": "iccb-iv-1-fy2012-fy2025",
+      "year": "FY2011 to FY2025"
     },
     {
       "id": "equalization_fy2025",
