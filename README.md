@@ -40,8 +40,6 @@ The page loads its data with `fetch`, which browsers block for files opened stra
 python3 -m http.server 8000
 ```
 
-On a phone, add `?grid=10` to the address to see the squares as a 10 × 10 grid instead of the planned 5 × 20.
-
 ## Updating the data each year
 
 1. Download the new ICCB Data Book spreadsheets (Tables IV-1, IV-2, IV-7, IV-8, IV-11 and II-1 to II-4) into `data/raw/`, and update the file names and expected years at the top of `scripts/build-data.py`.

@@ -6,7 +6,6 @@
 
   var S = window.Squares;
   var PHONE = window.matchMedia("(max-width: 899px)");
-  var params = new URLSearchParams(location.search);
 
   // ------------------------------------------------------------------ data
   function csv(text) {
@@ -154,9 +153,7 @@
     var current = null;
 
     function columns() {
-      var forced = parseInt(params.get("grid"), 10); // ?grid=10 to compare layouts on a phone
-      grid.setColumns(PHONE.matches ? (forced === 10 ? 10 : 5) : 10);
-      document.body.classList.toggle("grid-10", PHONE.matches && forced === 10);
+      grid.setColumns(PHONE.matches ? 5 : 10); // 5 x 20 on phones (site plan, section 6)
     }
     function activate(step) {
       if (!step || step === current) return;

@@ -128,9 +128,6 @@ ul.source-list li{margin:0 0 8px}
   .panel-body{display:flex;gap:14px;align-items:flex-start}
   .grid{height:calc(64svh - 60px);flex:none;margin:0}
   .legend{flex-direction:column;margin:0;font-size:13px;gap:8px}
-  .grid-10 .panel-body{display:block}
-  .grid-10 .grid{height:auto;width:min(100%,calc(64svh - 110px));margin:0 auto}
-  .grid-10 .legend{flex-direction:row;margin-top:8px}
   .js-story .steps{margin-top:-100svh;padding-top:70svh;gap:80svh}
   .story-intro{position:relative;z-index:2}
 }
