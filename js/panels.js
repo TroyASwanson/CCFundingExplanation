@@ -16,13 +16,16 @@
   function open(step, from) {
     var det = step.querySelector("details.more");
     if (!det) return;
-    var heading = step.querySelector("h1, h2");
-    titleEl.textContent = heading.textContent;
-    bodyEl.innerHTML = "";
-    var body = det.querySelector(".more-body").cloneNode(true);
-    bodyEl.appendChild(body);
-    opener = from || document.activeElement;
+    show(step.querySelector("h1, h2").textContent, det.querySelector(".more-body").cloneNode(true), from);
+  }
+
+  function show(title, node, from) {
+    var who = from || document.activeElement;
     if (dialog.open) dialog.close();
+    titleEl.textContent = title;
+    bodyEl.innerHTML = "";
+    bodyEl.appendChild(node);
+    opener = who;
     dialog.showModal();
     bodyEl.scrollTop = 0;
   }
@@ -80,6 +83,9 @@
   });
 
   window.Panels = {
+    // Open any content in the panel (used for district panels on phones)
+    show: show,
+    close: close,
     // Open the panel for a colour of squares (step 10: click any colour to learn more)
     openFor: function (cat, from) {
       var info = window.Squares && window.Squares.CATS[cat];
