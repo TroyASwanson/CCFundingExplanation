@@ -10,6 +10,8 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | --- | --- |
 | `index.html` | The page text and structure, readable without JavaScript |
 | `css/site.css` | Dashboard colours, type and layout |
+| `js/squares.js` | The 100 squares, their icons and how they move |
+| `js/story.js` | The 22¢ opening and the scroll steps |
 | `js/sources.js` | Builds the Sources section from `data/sources.json` |
 | `data/revenue.csv` | Operating revenue by source, each district and the state total (Table IV-11, FY2025) |
 | `data/state-grants.csv` | State grants by type, each district and the total (Table IV-7, FY2025) |
@@ -25,9 +27,10 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `data/raw/` | The original ICCB spreadsheets and the Technical Appendix PDF |
 | `scripts/build-data.py` | Rebuilds the CSV files from `data/raw/` |
 | `scripts/check-data.py` | Checks the data files and `sources.json` |
+| `scripts/illinois-outline.py` | Builds the Illinois outline used in the opening and the state icon |
 | `scripts/geo.py` | Rebuilds `data/districts-geo.json` from US Census county shapes |
 
-More files arrive with later milestones: `js/story.js`, `js/squares.js`, `js/map.js`, the district map SVG, and the monthly data-update job.
+More files arrive with later milestones: `js/map.js`, the district map SVG, and the monthly data-update job.
 
 ## Viewing locally
 
@@ -36,6 +39,8 @@ The page loads its data with `fetch`, which browsers block for files opened stra
 ```sh
 python3 -m http.server 8000
 ```
+
+On a phone, add `?grid=10` to the address to see the squares as a 10 × 10 grid instead of the planned 5 × 20.
 
 ## Updating the data each year
 
