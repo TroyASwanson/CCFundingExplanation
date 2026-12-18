@@ -27,7 +27,7 @@
     statelater:   { label: "Other state grants, coming up", color: "var(--sq-state)", icon: "illinois", family: "state", panel: "step-5" },
     cpprt:        { label: "Replacement tax",      color: "var(--sq-cpprt)",    icon: "factory",  family: "cpprt",    panel: "step-9" },
     other:        { label: "Federal and other",    color: "var(--sq-other)",    icon: "star",     family: "other",    panel: "step-9" },
-    empty:        { label: "Still to come",        color: "transparent",        icon: null,       family: "empty" },
+    empty:        { label: "Other",                color: "transparent",        icon: null,       family: "empty" },
     rounding:     { label: "Not counted (rounding)", color: "transparent",      icon: null,       family: "empty" }
   };
 

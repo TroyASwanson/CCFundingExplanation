@@ -82,6 +82,7 @@ ul.source-list li{margin:0 0 8px}
 .story-intro h2{font-size:clamp(28px,4.5vw,44px);line-height:1.05;font-weight:800;margin:8px 0 10px;max-width:20ch}
 .story-intro p{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 24px}
 .step p{margin:0 0 10px}
+.step-list{margin:0 0 12px;padding-left:1.2em}.step-list li{margin:0 0 4px}
 .key-number{font-weight:800;font-size:18px}
 .stage{display:none}
 .js-story .stage{display:block}
