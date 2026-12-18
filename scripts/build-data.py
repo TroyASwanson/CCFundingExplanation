@@ -26,7 +26,8 @@ FILES = {
     "grants": "ICCB-FY2025-operating-grants-by-type.xlsx",             # Table IV-7, FY2025
     "tuition": "ICCB-FY2025-tuition-and-fee-rates.xlsx",               # Table IV-8, FY2025
     "trend": "ICCB-FY15-FY25-operating-grants-appropriated.xlsx",      # Table IV-2, FY2015-FY2025
-    "fte": "ICCB-FY11-FY24-annual-FTE.xlsx",                           # Table IV-1, FY2011-FY2024
+    "fte": "ICCB-FY12-FY25-annual-FTE.xlsx",                           # Table IV-1, FY2012-FY2025 (2026 Data Book)
+    "fte_fy2011": "ICCB-FY11-FY24-annual-FTE.xlsx",                    # Table IV-1, FY2011-FY2024 (2025 Data Book), for FY2011 only
     "staff": [
         ("faculty", "Table II-1", "ICCB-Fall2023-II-1-faculty.xlsx"),
         ("administrators", "Table II-2", "ICCB-Fall2023-II-2-administrators.xlsx"),
@@ -150,14 +151,22 @@ def build_trend():
 
 
 def build_fte():
+    # FY2012-FY2025 from the 2026 Data Book; FY2011 from the 2025 Data Book, which starts a year earlier.
     t = rows(FILES["fte"])
     cols = year_columns(t[1], "FTE")
-    if [c[1] for c in cols] != [f"fy{y}" for y in range(2011, 2025)]:
-        fail("Table IV-1: expected FY2011 to FY2024")
-    data = [[int(r[0]), clean(r[1])] + [num(r[i], 1) for i, _ in cols] for r in district_rows(t)]
+    if [c[1] for c in cols] != [f"fy{y}" for y in range(2012, 2026)]:
+        fail("Table IV-1 (2026): expected FY2012 to FY2025")
+    old = rows(FILES["fte_fy2011"])
+    old_cols = year_columns(old[1], "FTE")
+    if old_cols[0][1] != "fy2011":
+        fail("Table IV-1 (2025): expected FY2011 first")
+    i11 = old_cols[0][0]
+    fy2011 = {int(r[0]): num(r[i11], 1) for r in district_rows(old)}
+    data = [[int(r[0]), clean(r[1]), fy2011[int(r[0])]] + [num(r[i], 1) for i, _ in cols] for r in district_rows(t)]
     tot = total_row(t, 1, "TOTALS")
-    data.append(["total", "Totals"] + [num(tot[i], 1) for i, _ in cols])
-    write("enrollment.csv", ["district_no", "district"] + [c[1] for c in cols], data)
+    old_tot = total_row(old, 1, "TOTALS")
+    data.append(["total", "Totals", num(old_tot[i11], 1)] + [num(tot[i], 1) for i, _ in cols])
+    write("enrollment.csv", ["district_no", "district", "fy2011"] + [c[1] for c in cols], data)
 
 
 def build_staff():

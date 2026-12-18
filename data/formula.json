@@ -48,5 +48,11 @@
   "small_college_flat_allocation": {
     "_page": "Small College Grants, page 18",
     "amount": 24420
+  },
+  "equalization_full_funding": {
+    "_page": "Table 15, page 17",
+    "full_equalization_grants": 179933687,
+    "prorated_equalization_grants": 84614616,
+    "total_equalization_appropriated": 84886000
   }
 }

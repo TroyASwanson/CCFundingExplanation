@@ -19,7 +19,7 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `data/state-grants.csv` | State grants by type, each district and the total (Table IV-7, FY2025) |
 | `data/tuition.csv` | Tuition and fees per credit hour and per capita cost (Table IV-8, FY2025) |
 | `data/grants-trend.csv` | ICCB operating grants, FY2015 to FY2025 (Table IV-2) |
-| `data/enrollment.csv` | Full-time-equivalent students, FY2011 to FY2024 (Table IV-1) |
+| `data/enrollment.csv` | Full-time-equivalent students, FY2011 to FY2025 (Table IV-1: FY2011 from the 2025 Data Book, the rest from the 2026 Data Book) |
 | `data/staff.csv` | Faculty and staff headcounts, statewide (Tables II-1 to II-4, fall 2023) |
 | `data/districts.csv` | District numbers with short and full college names |
 | `data/formula.json` | FY2027 formula figures, typed in from the Technical Appendix PDF |
