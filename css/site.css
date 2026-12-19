@@ -315,9 +315,11 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
    the Go deeper cards stacked, then the chosen college's results */
 .s15 .breakouts-head{margin-top:0}
 .s15 .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
-.s15 .breakout{padding:12px 14px}
-.s15 .breakout img{width:56px;height:56px}
+.s15 .breakouts{gap:8px}
+.s15 .breakout{padding:6px 12px 6px 6px;gap:12px}
+.s15 .breakout img{width:64px;height:64px;background:var(--ground);border-radius:8px;padding:4px}
 .s15 .breakout strong{font-size:16px}
+.s15 .breakout em{margin-top:2px;font-size:13px;font-weight:700}
 .s15 .key-number{margin-top:0}
 @media (min-width:900px){
   .s15{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 32px;align-items:start}
@@ -349,3 +351,8 @@ details.all-sources summary{font-weight:700;cursor:pointer;min-height:44px;displ
   .legend-btn .info{margin-left:0}
 }
 @media (max-width:369px){.brand strong{white-space:normal;font-size:16px;line-height:1.15}}
+.breakout em span{display:inline;font-size:inherit;color:inherit;margin:0}
+/* the results column is a third of the box, so its tables are a little tighter */
+.s15 .district .figures{font-size:13px}
+.s15 .district .figures th,.s15 .district .figures td{padding:6px 5px}
+@media (max-width:1099px){.s15 .district-panel{overflow-x:auto;padding:12px}}
