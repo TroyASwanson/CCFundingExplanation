@@ -315,11 +315,13 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
    the Go deeper cards stacked, then the chosen college's results */
 .s15 .breakouts-head{margin-top:0}
 .s15 .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
-.s15 .breakouts{gap:8px}
-.s15 .breakout{padding:6px 12px 6px 6px;gap:12px}
-.s15 .breakout img{width:64px;height:64px;background:var(--ground);border-radius:8px;padding:4px}
-.s15 .breakout strong{font-size:16px}
-.s15 .breakout em{margin-top:2px;font-size:13px;font-weight:700}
+.s15 .breakouts{gap:6px}
+.s15 .breakout{padding:4px 12px 4px 4px;gap:10px;border-width:1px;border-radius:8px}
+.s15 .breakout img{width:44px;height:44px;background:var(--ground);border-radius:6px;padding:3px}
+/* one line: the title on the left, "New tab" on the right */
+.s15 .breakout div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.s15 .breakout strong{font-size:15px;line-height:1.2}
+.s15 .breakout em{margin:0;font-size:12px;font-weight:700;white-space:nowrap}
 .s15 .key-number{margin-top:0}
 @media (min-width:900px){
   .s15{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 32px;align-items:start}
