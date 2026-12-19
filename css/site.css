@@ -313,7 +313,7 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
 
 /* ---------- step 15: the map on the left two-thirds; the right third holds the heading,
    the Go deeper cards stacked, then the chosen college's results */
-.s15 .breakouts-head{margin-top:16px}
+.s15 .breakouts-head{margin-top:0}
 .s15 .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
 .s15 .breakout{padding:12px 14px}
 .s15 .breakout img{width:56px;height:56px}
@@ -326,7 +326,12 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
   .js .s15 .districts{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:899px){
-  .s15-side{margin-bottom:8px}
+  /* phones: heading, then Go deeper, then the map */
+  .s15{display:flex;flex-direction:column}
+  .s15-main{display:contents}
+  .s15-head{order:0}
+  .s15-side{order:1;margin:8px 0 8px}
+  .s15-main>:not(.s15-head){order:2}
   .s15 .district-panel{display:none} /* phones open a district in a panel that slides up */
 }
 
