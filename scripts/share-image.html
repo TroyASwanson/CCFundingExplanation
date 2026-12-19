@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share image, 1200 by 630</title>
+<!-- The picture shown when someone shares a link to the site (assets/share-22-cents.png).
+     To rebuild it after the figures change: serve the repository folder
+     (python3 -m http.server 8000), open http://localhost:8000/scripts/share-image.html
+     in a 1200 by 630 window and save a screenshot as assets/share-22-cents.png.
+     It reads the Illinois outline from index.html and the 22 cents from data/formula.json. -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0}
+  body{width:1200px;height:630px;overflow:hidden;background:#fff;font-family:"Public Sans",sans-serif;color:#17171A;position:relative}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:#B3121F}
+  .text{position:absolute;left:72px;top:60px;width:700px}
+  .who{white-space:nowrap;display:flex;align-items:center;gap:16px;font-size:24px;font-weight:700;color:#5E5A58}
+  .who img{width:64px;height:64px}
+  .cents{font-size:230px;font-weight:800;line-height:.9;letter-spacing:-.04em;color:#B3121F;margin:34px 0 18px}
+  h1{font-size:42px;text-wrap:balance;line-height:1.12;font-weight:800;margin:0}
+  svg{position:absolute;right:90px;top:40px;height:550px;width:auto}
+  .fill{fill:#009E73}
+  .line{fill:none;stroke:#17171A;stroke-width:3;stroke-dasharray:9 7;stroke-linejoin:round}
+  .big{font-size:56px;font-weight:800;fill:#17171A}
+  .sub{font-size:22px;font-weight:700;fill:#5E5A58}
+  .mid{font-size:40px;font-weight:800;fill:#17171A}
+</style>
+</head>
+<body>
+<div class="text">
+  <div class="who"><img src="../assets/ccctu-seal.png" alt="">Cook County College Teachers Union · AFT Local 1600</div>
+  <p class="cents"><span id="c">22</span>¢</p>
+  <h1>Illinois pays its community colleges <span id="c2">22</span> cents of every dollar its own formula says they need</h1>
+</div>
+<svg id="il" viewBox="0 0 316 562"></svg>
+<div class="bar"></div>
+<script>
+Promise.all([fetch("../index.html").then(r => r.text()), fetch("../data/formula.json").then(r => r.json())]).then(([html, f]) => {
+  const d = new DOMParser().parseFromString(html, "text/html").querySelector("#il-clip path").getAttribute("d");
+  const ra = f.rate_adjustment, share = ra.base_operating_appropriation / ra.full_funding_amount, cents = Math.round(share * 100);
+  document.getElementById("c").textContent = cents;
+  document.getElementById("c2").textContent = cents;
+  // Same fill line as the page: the bottom share of the outline's area
+  const poly = d.replace(/[MZ]/g, "").split("L").map(p => p.split(",").map(Number));
+  const area = q => Math.abs(q.reduce((a, p, i) => { const n = q[(i + 1) % q.length]; return a + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2;
+  const below = y => { const out = []; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], pin = p[1] >= y, qin = q[1] >= y;
+    if (pin) out.push(p); if (pin !== qin) out.push([p[0] + (y - p[1]) / (q[1] - p[1]) * (q[0] - p[0]), y]); }); return out; };
+  let lo = 0, hi = 600; const total = area(poly);
+  for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (area(below(m)) / total > share) lo = m; else hi = m; }
+  const y = (lo + hi) / 2;
+  document.getElementById("il").innerHTML =
+    '<defs><clipPath id="cl"><path d="' + d + '"/></clipPath></defs>' +
+    '<rect x="0" y="' + y + '" width="316" height="200" class="fill" clip-path="url(#cl)"/>' +
+    '<path class="line" d="' + d + '"/>' +
+    '<text x="150" y="200" text-anchor="middle" class="big">' + (100 - cents) + '¢</text>' +
+    '<text x="150" y="230" text-anchor="middle" class="sub">not paid</text>' +
+    '<text x="200" y="' + (y + 64) + '" text-anchor="middle" class="mid">' + cents + '¢</text>';
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

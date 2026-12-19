@@ -39,6 +39,7 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `.github/workflows/update-data.yml` | Runs that check on the 3rd of each month |
 | `TESTING.md` | Test results, and the checks to run on real phones and screen readers |
 | `scripts/illinois-outline.py` | Builds the Illinois outline used in the opening and the state icon |
+| `scripts/share-image.html` | Builds `assets/share-22-cents.png`, the 1200 by 630 picture shown when someone shares a link. Rebuild it if the 22 cents changes (steps inside the file), and update the `og:` and `twitter:` text in the three pages |
 | `scripts/geo.py` | Rebuilds `data/districts-geo.json` from US Census county shapes |
 
 The monthly data-update job arrives at launch (milestone 8).

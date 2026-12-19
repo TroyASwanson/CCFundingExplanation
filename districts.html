@@ -5,12 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every district on the map · Community College Funding · CCCTU Local 1600</title>
 <meta name="description" content="A full-page map of Illinois community college districts, with where each college’s money comes from and a college-by-college table.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Community College Funding · CCCTU Local 1600">
+<meta property="og:title" content="Where each Illinois community college’s money comes from">
+<meta property="og:description" content="Find your community college district to see its own mix of property taxes, tuition and state money, and compare all 39 districts.">
+<meta property="og:url" content="https://troyaswanson.github.io/CCFundingExplanation/districts.html">
+<meta property="og:image" content="https://troyaswanson.github.io/CCFundingExplanation/assets/share-22-cents.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="22 cents: an outline of Illinois filled 22 percent green. Illinois pays its community colleges 22 cents of every dollar its own formula says they need.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where each Illinois community college’s money comes from">
+<meta name="twitter:description" content="Find your community college district to see its own mix of property taxes, tuition and state money, and compare all 39 districts.">
+<meta name="twitter:image" content="https://troyaswanson.github.io/CCFundingExplanation/assets/share-22-cents.png">
 <link rel="icon" href="assets/ccctu-seal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/breakouts.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/breakouts.css?v=3">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="bo dp">
@@ -22,7 +35,7 @@
       <span><small>Cook County College Teachers Union · AFT-IFT Local 1600</small><strong>Community College Funding</strong></span>
     </a>
     <nav class="links" aria-label="Related sites">
-      <a href="https://ccctu.org/">CCCTU website <span aria-hidden="true">↗</span></a>
+      <a href="https://ccctu.org/">CCCTU<span class="long"> website</span> <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
@@ -45,7 +58,7 @@
         <div class="map-col">
           <div class="maps">
             <figure class="map map-state">
-              <svg id="map-state" tabindex="-1" focusable="false" role="group" aria-label="Map of Illinois community college districts"></svg>
+              <svg id="map-state" tabindex="-1" focusable="false" role="group" aria-label="Map of Illinois community college districts. Use the arrow keys to move between districts and Enter to open one."></svg>
               <figcaption>All 39 districts</figcaption>
             </figure>
             <figure class="map map-inset">
@@ -56,7 +69,7 @@
           <p class="map-name" id="map-name" aria-hidden="true">Point to or tap a district</p>
           <div class="finder">
             <label for="finder-input">Find your college</label>
-            <input id="finder-input" type="search" autocomplete="off" placeholder="Type a college or city college name" aria-controls="finder-list">
+            <input id="finder-input" type="search" autocomplete="off" placeholder="Type a college, such as Harper or Malcolm X" aria-controls="finder-list">
             <ul class="finder-list" id="finder-list"></ul>
           </div>
           <p class="src">District boundaries are approximate, built from county shapes by the <a href="https://github.com/TroyASwanson/ComCollegeShortfallMap">Community College Shortfall Map</a>.</p>
@@ -88,9 +101,13 @@
 
     <section class="card" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Sources</h2>
+      <p class="note">The figures on this page come from the ICCB Data Book. The short source lines under the map, in each district’s panel and under the table name each table.</p>
+      <details class="all-sources" id="all-sources">
+      <summary>Show every source</summary>
       <div id="sources-list">
         <p class="placeholder">The source list is built from <a href="data/sources.json">data/sources.json</a> and needs JavaScript. The figures are also in the <a href="https://github.com/TroyASwanson/CCFundingExplanation/tree/main/data">data folder on GitHub</a>.</p>
       </div>
+      </details>
     </section>
   </div>
 </main>
@@ -112,8 +129,8 @@
 </footer>
 <script src="js/squares.js"></script>
 <script src="js/panels.js"></script>
-<script src="js/map.js"></script>
+<script src="js/map.js?v=3"></script>
 <script src="js/district-table.js?v=2"></script>
-<script src="js/sources.js"></script>
+<script src="js/sources.js?v=3"></script>
 </body>
 </html>

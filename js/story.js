@@ -26,6 +26,23 @@
   function num(v) { return v ? parseFloat(v) : 0; }
   function millions(v) { return "$" + Math.round(v / 1e6).toLocaleString("en-US") + " million"; }
 
+  // ------------------------------------------------------------------ reading progress
+  // A thin bar across the top of the screen that fills as the reader scrolls down the page
+  (function () {
+    var bar = document.getElementById("progress");
+    if (!bar) return;
+    var queued = false;
+    function draw() {
+      queued = false;
+      var room = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (room > 0 ? Math.min(1, window.pageYOffset / room) : 0).toFixed(4) + ")";
+    }
+    function later() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    draw();
+  })();
+
   // ------------------------------------------------------------------ the 22-cent opening
   // Fill the Illinois outline from the bottom up to the funded share of its area.
   function polygonFromPath(d) {
@@ -70,6 +87,12 @@
     var path = document.querySelector("#il-clip path");
     var y = fillLine(polygonFromPath(path.getAttribute("d")), share);
     document.getElementById("il-fill").setAttribute("y", y.toFixed(1));
+    // Phones: a small copy of the filled outline beside the big 22 cents
+    var mini = document.getElementById("cents-il");
+    if (mini) {
+      mini.innerHTML = '<rect x="0" y="' + y.toFixed(1) + '" width="316" height="200" class="il-fill" clip-path="url(#il-clip)"/>' +
+        '<path class="il-line" d="' + path.getAttribute("d") + '"/>';
+    }
     // Steps 11 and 12 reuse the outline: the fill slides up to the same line
     document.getElementById("gap-fill").style.setProperty("--fill-y", y.toFixed(1) + "px");
     // Centre the "22 cents budgeted" label in the filled part
@@ -172,7 +195,7 @@
       var cat = S.CATS[d.cat];
       var inner = '<i class="sw sq-' + d.cat + '" style="--sq:' + cat.color + '">' + S.svg(cat.icon) + "</i><span>" + cat.label + " <b>" + d.n + "</b></span>";
       var cls = d.on || d.cat === "empty" || d.cat === "rounding" ? "" : "dim";
-      if (linked && cat.panel) inner = '<button type="button" class="legend-btn" data-cat="' + d.cat + '" aria-label="' + cat.label + ", " + d.n + ' squares. More about ' + cat.label.toLowerCase() + '">' + inner + "</button>";
+      if (linked && cat.panel) inner = '<button type="button" class="legend-btn" data-cat="' + d.cat + '" aria-label="' + cat.label + ", " + d.n + ' squares. More about ' + cat.label.toLowerCase() + '">' + inner + '<span class="info" aria-hidden="true">ⓘ</span></button>';
       return '<li class="' + cls + '">' + inner + "</li>";
     }).join("");
   }
@@ -220,6 +243,7 @@
     var panel = document.getElementById("panel");
     var viewGrid = panel.querySelector(".view-grid"), viewOutline = panel.querySelector(".view-outline");
     var callouts = document.getElementById("callouts");
+    var hint = document.getElementById("sq-hint");
     var tip = document.getElementById("tip");
     var numbersBtn = document.getElementById("numbers-btn"), numbers = document.getElementById("numbers");
     var steps = Array.prototype.slice.call(document.querySelectorAll("#steps .step[data-state]"));
@@ -244,11 +268,23 @@
         grid.show(arr.want, arr.focus);
         legend(legendEl, arr);
       }
+      // The hint shows where the squares and legend open a detail panel
+      hint.hidden = !(arr.kind === "fy2025" && window.Panels);
+      hint.textContent = matchMedia("(hover: hover)").matches ? "Click a square or a source to learn more" : "Tap a square or a source to learn more";
       callouts.hidden = !arr.callouts;
       panel.classList.toggle("has-callouts", !!arr.callouts);
       desc.textContent = sentence(arr, arrs);
       if (!numbers.hidden) numbers.innerHTML = numbersTable(arr, arrs);
       steps.forEach(function (s) { s.classList.toggle("on", s === step); });
+      fit();
+    }
+    // Computers: when a long legend makes the panel taller than the screen, shrink the
+    // squares so the legend and "Show the numbers" stay in view
+    function fit() {
+      gridEl.style.width = "";
+      if (PHONE.matches || viewGrid.hidden) return;
+      var over = panel.getBoundingClientRect().height + 32 - window.innerHeight;
+      if (over > 0) gridEl.style.width = Math.max(220, gridEl.offsetWidth - over) + "px";
     }
 
     // A step becomes active once its top passes a line across the screen: the middle on
@@ -263,7 +299,7 @@
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", function () { onScroll(); if (current) fit(); });
     PHONE.addEventListener ? PHONE.addEventListener("change", columns) : PHONE.addListener(columns);
 
     // Hover over a square, or tap it, to highlight its source and see its share and amount
@@ -345,7 +381,11 @@
     document.body.classList.add("js-story");
     // A shared link such as #step-5 opens with that step's card at the line
     var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target && steps.indexOf(target) >= 0) target.scrollIntoView({ block: PHONE.matches ? "end" : "center" });
+    if (target && steps.indexOf(target) >= 0) {
+      // Phones: the card's top just below the squares, which stay on top of the screen
+      if (PHONE.matches) window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.62);
+      else target.scrollIntoView({ block: "center" });
+    }
     pick();
     void gridEl.offsetWidth;
     gridEl.classList.remove("no-anim");
