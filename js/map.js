@@ -218,7 +218,7 @@
     var m = location.hash.match(/^#district-(\d{3})$/);
     if (m) {
       choose(m[1]);
-      document.getElementById("step-15").scrollIntoView();
+      (document.getElementById("step-15") || root).scrollIntoView();
     }
     window.addEventListener("hashchange", function () {
       var m2 = location.hash.match(/^#district-(\d{3})$/);

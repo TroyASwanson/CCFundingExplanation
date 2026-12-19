@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every district on the map · Community College Funding · CCCTU Local 1600</title>
+<meta name="description" content="A full-page map of Illinois community college districts, with where each college’s money comes from and a college-by-college table.">
+<link rel="icon" href="assets/ccctu-seal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/breakouts.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body class="bo dp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-top">
+    <a class="brand" href="https://ccctu.org/">
+      <img src="assets/ccctu-seal.png" alt="Cook County College Teachers Union, AFT Local 1600, AFL-CIO seal" width="78" height="78">
+      <span><small>Cook County College Teachers Union · AFT-IFT Local 1600</small><strong>Community College Funding</strong></span>
+    </a>
+    <nav class="links" aria-label="Related sites">
+      <a href="https://ccctu.org/">CCCTU website <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="bo-hero">
+    <div class="wrap">
+      <a class="bo-back" href="index.html#step-15">← Back to the explainer</a>
+      <p class="kick">Every district · FY2025 revenue year</p>
+      <h1>Where each college’s money comes from</h1>
+      <p class="hsub">Pick a district on the map, or find your college in the list, to see its own 100 squares and figures. The table below compares all 39 districts side by side.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card" aria-labelledby="map-title">
+      <h2 class="sec" id="map-title">The district map</h2>
+      <p class="key-number">The local tax share ranges from 16.7% (Illinois Eastern) to 65.7% (Oakton)</p>
+      <div class="districts js-only" id="districts">
+        <div class="map-col">
+          <div class="maps">
+            <figure class="map map-state">
+              <svg id="map-state" tabindex="-1" focusable="false" role="group" aria-label="Map of Illinois community college districts"></svg>
+              <figcaption>All 39 districts</figcaption>
+            </figure>
+            <figure class="map map-inset">
+              <svg id="map-inset" aria-hidden="true"></svg>
+              <figcaption>Chicago area, enlarged</figcaption>
+            </figure>
+          </div>
+          <p class="map-name" id="map-name" aria-hidden="true">Point to or tap a district</p>
+          <div class="finder">
+            <label for="finder-input">Find your college</label>
+            <input id="finder-input" type="search" autocomplete="off" placeholder="Type a college or city college name" aria-controls="finder-list">
+            <ul class="finder-list" id="finder-list"></ul>
+          </div>
+          <p class="src">District boundaries are approximate, built from county shapes by the <a href="https://github.com/TroyASwanson/ComCollegeShortfallMap">Community College Shortfall Map</a>.</p>
+        </div>
+        <div class="district-panel" id="district-panel" aria-live="polite">
+          <p class="placeholder">Pick a district on the map or from the list to see where its money comes from.</p>
+        </div>
+      </div>      <noscript><p>The interactive district map needs JavaScript. Every district’s figures are in <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/revenue.csv">revenue.csv</a> (operating revenue by source), <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/state-grants.csv">state-grants.csv</a> and <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/tuition.csv">tuition.csv</a>.</p></noscript>
+    </section>
+
+    <section class="card js-only" aria-labelledby="bd-title">
+      <h2 class="sec" id="bd-title">College by college</h2>
+      <p class="note" style="margin:0 0 10px">FY2025 operating revenue by source, as a share of each district’s total. Students are FY2025 full-time-equivalent. Select a column heading to sort, or a row to open that district on the map.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="College by college table, scrollable">
+        <table class="figures bo-sort" id="bd-table"><thead><tr>
+          <th scope="col"><button type="button" data-k="n">District</button></th>
+          <th scope="col" class="num"><button type="button" data-k="total">Operating revenue</button></th>
+          <th scope="col" class="num"><button type="button" data-k="property">Property taxes</button></th>
+          <th scope="col" class="num"><button type="button" data-k="tuition">Tuition and fees</button></th>
+          <th scope="col" class="num"><button type="button" data-k="state">State grants</button></th>
+          <th scope="col" class="num"><button type="button" data-k="cpprt">Replacement tax</button></th>
+          <th scope="col" class="num"><button type="button" data-k="other">Federal and other</button></th>
+          <th scope="col" class="num"><button type="button" data-k="fte">Students (FTE)</button></th>
+          <th scope="col" class="num"><button type="button" data-k="per">Revenue per student</button></th>
+        </tr></thead><tbody></tbody><tfoot></tfoot></table>
+      </div>
+      <p class="src">Sources: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a>; <a href="#src-iccb-iv-1-fy2012-fy2025">ICCB Data Book, Table IV-1</a>.</p>
+    </section>
+
+    <section class="card" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <div id="sources-list">
+        <p class="placeholder">The source list is built from <a href="data/sources.json">data/sources.json</a> and needs JavaScript. The figures are also in the <a href="https://github.com/TroyASwanson/CCFundingExplanation/tree/main/data">data folder on GitHub</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-title">
+  <div class="detail-head">
+    <span class="grab" aria-hidden="true"></span>
+    <h2 id="detail-title"></h2>
+    <button type="button" class="close" id="detail-close" aria-label="Close">×</button>
+  </div>
+  <div class="detail-body" id="detail-body"></div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by the Cook County College Teachers Union, AFT Local 1600. This page does not count visitors or use cookies.</p>
+    <p>District boundaries are from the <a href="https://github.com/TroyASwanson/ComCollegeShortfallMap">Community College Shortfall Map</a>, built from US Census county shapes, and are approximate.</p>
+  </div>
+</footer>
+<script src="js/squares.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/map.js"></script>
+<script src="js/district-table.js"></script>
+<script src="js/sources.js"></script>
+</body>
+</html>
