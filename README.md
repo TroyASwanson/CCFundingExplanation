@@ -9,12 +9,17 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The page text and structure, readable without JavaScript |
+| `formula.html` | Breakout page from step 15: a rose chart of what the FY2027 formula recommends for each district and what it actually gets, with enrollment |
+| `districts.html` | Breakout page from step 15: the district map on its own page, with a college-by-college table |
 | `css/site.css` | Dashboard colours, type and layout |
+| `css/breakouts.css` | Styles for the two breakout pages and the step 15 links to them |
 | `js/squares.js` | The 100 squares, their icons and how they move |
 | `js/story.js` | The 22¢ opening, the scroll steps, square labels and Show the numbers |
 | `js/panels.js` | The More detail panels |
 | `js/map.js` | The district map, Chicagoland inset, district panels and Find your college list |
 | `js/sources.js` | Builds the Sources section from `data/sources.json` |
+| `js/rose.js` | The rose chart, pop-up, detail panel and table on `formula.html` |
+| `js/district-table.js` | The college-by-college table on `districts.html` |
 | `data/revenue.csv` | Operating revenue by source, each district and the state total (Table IV-11, FY2025) |
 | `data/state-grants.csv` | State grants by type, each district and the total (Table IV-7, FY2025) |
 | `data/tuition.csv` | Tuition and fees per credit hour and per capita cost (Table IV-8, FY2025) |
@@ -23,6 +28,7 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `data/staff.csv` | Faculty and staff headcounts, statewide (Tables II-1 to II-4, fall 2023) |
 | `data/districts.csv` | District numbers with short and full college names |
 | `data/formula.json` | FY2027 formula figures, typed in from the Technical Appendix PDF |
+| `data/formula-districts.csv` | FY2027 formula by district: funded credit hours (Table 12) times the full Table 6 rates, base operating allocations (Table 13), full and paid equalization (Table 15). Typed in from the Technical Appendix PDF |
 | `data/history.json` | 2002 to 2023 comparison figures from the Partnership for College Completion and other reports |
 | `data/sources.json` | Every figure on the page with its source, table, year and link |
 | `data/districts-geo.json` | District outlines as SVG paths, from the Community College Shortfall Map |

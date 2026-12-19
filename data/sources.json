@@ -147,12 +147,12 @@
       "id": "iccb-fy2027-technical-appendix",
       "publisher": "Illinois Community College Board",
       "title": "FY 2027 Operating Budget Appropriation and Supporting Technical Data (Operating Technical Appendix)",
-      "table": "Appropriation Summary; Tables 5, 7 and 14",
+      "table": "Appropriation Summary; Tables 5, 6, 7, 12, 13, 14 and 15",
       "year": "FY2027",
       "url": "https://www.iccb.org/wp-content/uploads/2026/06/FY27%20Operating%20Technical%20Appendix.pdf",
       "page": "https://www.iccb.org/divisions/financial-compliance-program-accountability/budgets-and-allocations/",
       "raw": "data/raw/ICCB-FY2027-operating-technical-appendix.pdf",
-      "site_file": "data/formula.json",
+      "site_file": "data/formula.json; data/formula-districts.csv",
       "checked": "2026-12-18"
     },
     {

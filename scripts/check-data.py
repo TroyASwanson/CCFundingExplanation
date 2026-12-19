@@ -155,6 +155,25 @@ check(round(lt["fy2025_local_tax_revenue_for_instruction"] / lt["fy2025_unrestri
 eq = formula["equalization_threshold"]
 check(round(eq["statewide_threshold"] * eq["proration"]) == eq["prorated_threshold"], "formula.json: prorated threshold does not match")
 
+# FY2027 formula by district (formula-districts.csv, typed in from Technical Appendix Tables 12, 13 and 15)
+fd, fd_total = load_csv("formula-districts.csv")
+FD_KEYS = ["funded_credit_hours", "base_formula", "base_actual", "equalization_formula", "equalization_actual"]
+check({r["district_no"] for r in fd} == ids, "formula-districts.csv: districts differ from districts.csv")
+for k in FD_KEYS:
+    s = sum(f(r[k]) for r in fd)
+    check(abs(s - f(fd_total[k])) < 1, f"formula-districts.csv: districts' {k} add to {s:,.2f}, total row says {fd_total[k]}")
+check(abs(f(fd_total["funded_credit_hours"]) - lt["fy2025_unrestricted_funded_hours"]) < 1,
+      "formula-districts.csv: funded hours differ from Table 5")
+check(f(fd_total["base_actual"]) == ra["base_operating_appropriation"], "formula-districts.csv: base allocations differ from Table 7")
+# Hours times the full Table 6 rates, which ICCB rounds to the cent, so allow 0.01%
+check(abs(f(fd_total["base_formula"]) - ra["full_funding_amount"]) / ra["full_funding_amount"] < 0.0001,
+      "formula-districts.csv: base formula total is not within 0.01% of Table 7")
+ef = formula["equalization_full_funding"]
+check(f(fd_total["equalization_formula"]) == ef["full_equalization_grants"], "formula-districts.csv: full equalization differs from Table 15")
+check(f(fd_total["equalization_actual"]) == ef["total_equalization_appropriated"], "formula-districts.csv: equalization grants differ from Table 15")
+for r in fd:
+    check(f(r["base_actual"]) <= f(r["base_formula"]), f"formula-districts.csv: {r['district']} gets more than the formula")
+
 # ---------------------------------------------------------------- 5. figures
 by_no = {r["district_no"]: r for r in revenue}
 T = rev_total
