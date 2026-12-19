@@ -311,9 +311,24 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
   .cents-il .il-line{stroke-width:7;stroke-dasharray:none}
 }
 
-/* ---------- step 15: Go deeper cards above the map */
-#step-15 .breakouts-head{margin-top:0}
-#step-15 .breakouts{margin:6px 0 20px}
+/* ---------- step 15: the map on the left two-thirds; the right third holds the heading,
+   the Go deeper cards stacked, then the chosen college's results */
+.s15 .breakouts-head{margin-top:16px}
+.s15 .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
+.s15 .breakout{padding:12px 14px}
+.s15 .breakout img{width:56px;height:56px}
+.s15 .breakout strong{font-size:16px}
+.s15 .key-number{margin-top:0}
+@media (min-width:900px){
+  .s15{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 32px;align-items:start}
+  .s15-main{grid-column:1;grid-row:1}
+  .s15-side{grid-column:2;grid-row:1}
+  .js .s15 .districts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:899px){
+  .s15-side{margin-bottom:8px}
+  .s15 .district-panel{display:none} /* phones open a district in a panel that slides up */
+}
 
 /* ---------- Find your college: the college a search matched, and no matches */
 .finder-list .alias{display:block;font-size:13px;color:var(--muted);margin-top:-2px;padding-bottom:6px}
