@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <link rel="stylesheet" href="css/breakouts.css?v=3">
 <script>document.documentElement.className += " js";</script>
 </head>
@@ -327,44 +327,46 @@
   </div>
 
   <div class="wrap later">
-        <article class="step card" id="step-15" aria-labelledby="step-15-title">
-          <p class="breakouts-head">Go deeper</p>
-          <div class="breakouts">
-            <a class="breakout" href="formula.html"><img src="assets/thumb-rose.svg" alt="" width="76" height="76"><div><strong>What the formula recommends for each college</strong><span>Every district in one rose chart: what it should get, what it gets, and its students.</span><em>Open the chart →</em></div></a>
-            <a class="breakout" href="districts.html"><img src="assets/thumb-map.svg" alt="" width="76" height="76"><div><strong>The map, full page, with every college</strong><span>A bigger map and a college-by-college table you can sort.</span><em>Open the map →</em></div></a>
-          </div>
-          <p class="step-count">Step 15 of 16 · Your college</p>
-          <h2 id="step-15-title">Find your district</h2>
-          <p>Every district’s mix is different. Find your college on the map to see where its money comes from.</p>
-          <p class="key-number">The local tax share ranges from 16.7% (Illinois Eastern) to 65.7% (Oakton)</p>
-          <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
-          <div class="districts js-only" id="districts">
-            <div class="map-col">
-              <div class="maps">
-                <figure class="map map-state">
-                  <svg id="map-state" tabindex="-1" focusable="false" role="group" aria-label="Map of Illinois community college districts. Use the arrow keys to move between districts and Enter to open one."></svg>
-                  <figcaption>All 39 districts</figcaption>
-                </figure>
-                <figure class="map map-inset">
-                  <svg id="map-inset" aria-hidden="true"></svg>
-                  <figcaption>Chicago area, enlarged</figcaption>
-                </figure>
-              </div>
-              <p class="map-name" id="map-name" aria-hidden="true">Point to or tap a district</p>
-              <div class="finder">
-                <label for="finder-input">Find your college</label>
-                <input id="finder-input" type="search" autocomplete="off" placeholder="Type a college, such as Harper or Malcolm X" aria-controls="finder-list">
-                <ul class="finder-list" id="finder-list"></ul>
-              </div>
-              <p class="src">District boundaries are approximate, built from county shapes by the <a href="https://github.com/TroyASwanson/ComCollegeShortfallMap">Community College Shortfall Map</a>.</p>
+        <article class="step card s15" id="step-15" aria-labelledby="step-15-title">
+          <div class="s15-side">
+            <p class="step-count">Step 15 of 16 · Your college</p>
+            <h2 id="step-15-title">Find your district</h2>
+            <p>Every district’s mix is different. Find your college on the map to see where its money comes from.</p>
+            <p class="breakouts-head">Go deeper</p>
+            <div class="breakouts">
+              <a class="breakout" href="formula.html"><img src="assets/thumb-rose.svg" alt="" width="76" height="76"><div><strong>What the formula recommends for each college</strong><span>Every district in one rose chart: what it should get, what it gets, and its students.</span><em>Open the chart →</em></div></a>
+              <a class="breakout" href="districts.html"><img src="assets/thumb-map.svg" alt="" width="76" height="76"><div><strong>The map, full page, with every college</strong><span>A bigger map and a college-by-college table you can sort.</span><em>Open the map →</em></div></a>
             </div>
-            <div class="side-col">
-              <div class="district-panel" id="district-panel" aria-live="polite">
-                <p class="placeholder">Pick a district on the map or from the list to see where its money comes from.</p>
-              </div>
+            <div class="district-panel" id="district-panel" aria-live="polite">
+              <p class="placeholder">Pick a district on the map or from the list to see where its money comes from.</p>
             </div>
           </div>
-          <noscript><p>The interactive district map needs JavaScript. Every district’s figures are in <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/revenue.csv">revenue.csv</a> (operating revenue by source), <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/state-grants.csv">state-grants.csv</a> and <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/tuition.csv">tuition.csv</a>.</p></noscript>
+          <div class="s15-main">
+            <p class="key-number">The local tax share ranges from 16.7% (Illinois Eastern) to 65.7% (Oakton)</p>
+            <p class="src">Source: <a href="#src-iccb-iv-11-fy2025">ICCB Data Book, Table IV-11, FY2025</a></p>
+            <div class="districts js-only" id="districts">
+              <div class="map-col">
+                <div class="maps">
+                  <figure class="map map-state">
+                    <svg id="map-state" tabindex="-1" focusable="false" role="group" aria-label="Map of Illinois community college districts. Use the arrow keys to move between districts and Enter to open one."></svg>
+                    <figcaption>All 39 districts</figcaption>
+                  </figure>
+                  <figure class="map map-inset">
+                    <svg id="map-inset" aria-hidden="true"></svg>
+                    <figcaption>Chicago area, enlarged</figcaption>
+                  </figure>
+                </div>
+                <p class="map-name" id="map-name" aria-hidden="true">Point to or tap a district</p>
+                <div class="finder">
+                  <label for="finder-input">Find your college</label>
+                  <input id="finder-input" type="search" autocomplete="off" placeholder="Type a college, such as Harper or Malcolm X" aria-controls="finder-list">
+                  <ul class="finder-list" id="finder-list"></ul>
+                </div>
+                <p class="src">District boundaries are approximate, built from county shapes by the <a href="https://github.com/TroyASwanson/ComCollegeShortfallMap">Community College Shortfall Map</a>.</p>
+              </div>
+            </div>
+            <noscript><p>The interactive district map needs JavaScript. Every district’s figures are in <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/revenue.csv">revenue.csv</a> (operating revenue by source), <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/state-grants.csv">state-grants.csv</a> and <a href="https://github.com/TroyASwanson/CCFundingExplanation/blob/main/data/tuition.csv">tuition.csv</a>.</p></noscript>
+          </div>
         </article>
         <article class="step card" id="step-16" aria-labelledby="step-16-title">
           <p class="step-count">Step 16 of 16 · Action</p>
