@@ -25,8 +25,9 @@
 .rp-seg button+button{border-left:1.5px solid var(--ink)}
 .rp-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .rp-seg button:not([aria-pressed="true"]):hover{color:var(--accent)}
-.rp-grid{display:grid;gap:20px 36px;align-items:start;margin-top:8px}
-@media (min-width:960px){.rp-grid{grid-template-columns:minmax(0,1fr) 320px}.rp-panel{position:sticky;top:12px}}
+.rp-grid,.js .rp-grid{display:grid;gap:20px 36px;align-items:start;margin-top:8px}
+@media (min-width:900px){.rp-grid{grid-template-columns:minmax(0,1fr) minmax(250px,300px)}.rp-panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media (min-width:1100px){.rp-grid{grid-template-columns:minmax(0,1fr) 320px}}
 #rose{width:100%;display:block;font-family:var(--font);touch-action:manipulation}
 #rose .w{cursor:pointer}
 #rose .w:focus{outline:none}
@@ -72,3 +73,7 @@
 .breakout span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .breakout em{font-style:normal;font-weight:800;color:var(--accent);font-size:14px;display:inline-block;margin-top:6px}
 .breakouts-head{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 0}
+.side-col .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
+.side-col .breakout{padding:12px 14px}
+.side-col .breakout img{width:64px;height:64px}
+.breakouts-head.breakouts-top{margin-top:0}
