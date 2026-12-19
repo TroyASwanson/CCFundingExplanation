@@ -73,7 +73,3 @@
 .breakout span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .breakout em{font-style:normal;font-weight:800;color:var(--accent);font-size:14px;display:inline-block;margin-top:6px}
 .breakouts-head{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:20px 0 0}
-.side-col .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
-.side-col .breakout{padding:12px 14px}
-.side-col .breakout img{width:64px;height:64px}
-.breakouts-head.breakouts-top{margin-top:0}

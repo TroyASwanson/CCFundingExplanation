@@ -10,7 +10,7 @@
   var panel = document.getElementById("rose-panel"), tip = document.getElementById("rose-tip");
   var table = document.getElementById("rose-table"), tbody = table.querySelector("tbody"), tfoot = table.querySelector("tfoot");
   var NS = "http://www.w3.org/2000/svg";
-  var D = [], mode = "base", sel = null, hov = null, sortK = "f", sortDir = -1;
+  var D = [], mode = "base", sel = null, hov = null, sortK = "f", sortDir = -1, focusNo = null;
 
   function csv(text) {
     var lines = text.trim().split(/\r?\n/), head = lines.shift().split(",");
@@ -42,10 +42,14 @@
 
   // ------------------------------------------------------------------ the chart
   function draw() {
+    // Redrawing replaces the slices, so keep keyboard focus on the same district
+    var had = svg.contains(document.activeElement) && document.activeElement.getAttribute("data-no");
     var W = svg.clientWidth || 600, narrow = W < 560;
     var labW = narrow ? 0 : 100;
     var R = Math.max(120, Math.min((W / 2 - labW - 6) / 0.55, 440));
     var rows = D.slice().sort(function (a, b) { return F(b) - F(a); }), max = F(rows[0]), n = rows.length, gap = 0.004;
+    // The chart is one Tab stop: only one slice at a time takes focus from the Tab key
+    var stop = had ? +had : focusNo !== null ? focusNo : sel !== null ? sel : rows[0].no;
     var g = '<defs><pattern id="rose-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="#A8E0CB"/></pattern></defs><g>';
     rows.forEach(function (d, i) {
       var f = F(d), a = A(d);
@@ -53,7 +57,7 @@
       var rf = R * Math.sqrt(f / max), rp = rf * Math.sqrt(a / f);
       var deg = mid * 180 / Math.PI - 90, flip = mid > Math.PI, lr = rf + 6;
       var lab = narrow ? "" : '<text class="lab" transform="rotate(' + (flip ? deg + 180 : deg).toFixed(2) + ") translate(" + (flip ? -lr : lr) + ',0)" text-anchor="' + (flip ? "end" : "start") + '" dominant-baseline="central">' + esc(d.n) + "</text>";
-      g += '<g class="w' + (sel === d.no ? " on" : "") + '" data-no="' + d.no + '" tabindex="0" role="button" aria-label="' + esc(d.full) + ": formula recommends " + dollars(f) + ", actually gets " + dollars(a) + '">' +
+      g += '<g class="w' + (sel === d.no ? " on" : "") + '" data-no="' + d.no + '" tabindex="' + (d.no === stop ? 0 : -1) + '" role="button" aria-label="' + esc(d.full) + ": formula recommends " + dollars(f) + ", actually gets " + dollars(a) + '">' +
         '<path class="hit" d="' + arc(Math.max(rf, R * 0.18), a0, a1) + '" fill="transparent"/>' +
         '<path d="' + arc(rf, a0, a1) + '" fill="url(#rose-hatch)" stroke="#009E73" stroke-width="1"/>' +
         '<path d="' + arc(rp, a0, a1) + '" fill="#009E73"/>' + lab + "</g>";
@@ -63,6 +67,7 @@
     svg.setAttribute("viewBox", (bb.x - 8) + " " + (bb.y - 8) + " " + bw + " " + (bb.height + 16));
     svg.setAttribute("height", Math.round((bb.height + 16) * k));
     svg.classList.toggle("dim", sel !== null);
+    if (had) { var back = svg.querySelector('.w[data-no="' + had + '"]'); if (back) back.focus({ preventScroll: true }); }
   }
 
   // ------------------------------------------------------------------ the panel
@@ -134,15 +139,45 @@
     pick(w ? +w.dataset.no : null);
     if (w && sel !== null) tipAt(+w.dataset.no, e.clientX, e.clientY); else hideTip();
   });
+  // The arrow keys move between slices in the chart's order, Home and End go to the
+  // first and last, and Enter or Space picks one. A focused slice shows in the panel.
   svg.addEventListener("keydown", function (e) {
     var w = e.target.closest(".w");
-    if (w && (e.key === "Enter" || e.key === " ")) {
+    if (!w) return;
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       var no = w.dataset.no;
+      focusNo = +no;
       pick(+no);
       var again = svg.querySelector('.w[data-no="' + no + '"]');
       if (again) again.focus();
+      return;
     }
+    var all = Array.prototype.slice.call(svg.querySelectorAll(".w")), i = all.indexOf(w), n = all.length, next = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = all[(i + 1) % n];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = all[(i - 1 + n) % n];
+    else if (e.key === "Home") next = all[0];
+    else if (e.key === "End") next = all[n - 1];
+    if (!next) return;
+    e.preventDefault();
+    all.forEach(function (x) { x.setAttribute("tabindex", x === next ? "0" : "-1"); });
+    focusNo = +next.dataset.no;
+    next.focus();
+  });
+  svg.addEventListener("focusin", function (e) {
+    var w = e.target.closest(".w");
+    if (!w || sel !== null) return;
+    svg.classList.add("dim");
+    Array.prototype.forEach.call(svg.querySelectorAll(".w"), function (x) { x.classList.toggle("on", x === w); });
+    hov = +w.dataset.no;
+    showPanel();
+  });
+  svg.addEventListener("focusout", function (e) {
+    if (sel !== null || svg.contains(e.relatedTarget)) return;
+    hov = null;
+    svg.classList.remove("dim");
+    Array.prototype.forEach.call(svg.querySelectorAll(".w.on"), function (x) { x.classList.remove("on"); });
+    showPanel();
   });
   svg.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse") return;

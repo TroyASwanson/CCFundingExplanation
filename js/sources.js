@@ -74,4 +74,21 @@
     .catch(function () {
       // Leave the no-JavaScript message in place.
     });
+
+  // On the breakout pages the list is folded away. A link to one source opens it first.
+  var fold = document.getElementById("all-sources");
+  if (fold) {
+    var openFor = function (hash) {
+      if (/^#src-/.test(hash || "")) {
+        fold.open = true;
+        var t = document.getElementById(hash.slice(1));
+        if (t) t.scrollIntoView();
+      }
+    };
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#src-"]');
+      if (a) { e.preventDefault(); history.replaceState && history.replaceState(null, "", a.getAttribute("href")); openFor(a.getAttribute("href")); }
+    });
+    window.addEventListener("hashchange", function () { openFor(location.hash); });
+  }
 })();

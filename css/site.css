@@ -123,7 +123,7 @@ ul.source-list li{margin:0 0 8px}
   .story-intro{grid-column:1;grid-row:1}
   .js-story .steps{grid-column:1;grid-row:2}
   .stage{grid-column:2;grid-row:1/3;padding-top:24px}
-  .grid{width:min(100%,calc(100vh - 250px))}
+  .grid{width:min(100%,calc(100vh - 275px))}
 }
 /* phones: the squares fill the top of the screen in a 5 x 20 grid, cards scroll over the bottom */
 @media (max-width:899px){
@@ -134,9 +134,9 @@ ul.source-list li{margin:0 0 8px}
   .ptitle{font-size:15px;margin-bottom:8px}
   .panel-body{display:flex;gap:14px;align-items:flex-start}
   .grid-wrap{flex:none}
-  .grid{height:calc(64svh - 60px);flex:none;margin:0}
+  .grid{height:calc(50svh - 34px);flex:none;margin:0}
   .legend{flex-direction:column;margin:0;font-size:13px;gap:8px}
-  .js-story .steps{margin-top:-100svh;padding-top:70svh;gap:80svh}
+  .js-story .steps{margin-top:-100svh;padding-top:70svh;gap:40svh}
   .story-intro{position:relative;z-index:2}
 }
 .later{margin-top:16px}
@@ -174,7 +174,7 @@ details.more summary{font-weight:700;cursor:pointer;min-height:44px;display:flex
 .legend-btn:hover span{text-decoration:underline;text-decoration-color:var(--accent)}
 .sw.sq-rounding{border:2px dashed #9A9592}
 .callouts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
-.panel.has-callouts .grid{width:min(100%,calc(100vh - 360px))}
+.panel.has-callouts .grid{width:min(100%,calc(100vh - 385px))}
 @media (min-width:900px){.callouts{grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px}}
 .callouts li{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;padding:6px 10px}
 .numbers-link{margin:4px 0 0}
@@ -252,7 +252,7 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
   dialog.detail.dragging{transition:none}
   .grab{display:block;position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--chip,#CFCBC8)}
   .detail-head{position:relative;padding-top:18px}
-  .gapfig{height:calc(64svh - 90px)}
+  .gapfig{height:calc(50svh - 34px)}
   .side{flex:1}
   .callouts{font-size:12px}
 }
@@ -260,3 +260,72 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.skip,nav.links,.notice-dev{display:none}.card{border:0;padding:0}}
+
+/* ---------- phones: the squares stay on top and the cards scroll underneath them,
+   so the squares a step talks about are never covered. The title sits beside the grid. */
+@media (max-width:899px){
+  .stage{z-index:3;pointer-events:none}
+  .panel{pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;box-shadow:0 6px 12px -6px rgba(0,0,0,.18)}
+  .ptitle{grid-column:2;grid-row:1;font-size:13px;line-height:1.25;margin:0 0 8px}
+  .view-grid{display:contents}
+  .grid-wrap,.view-outline{grid-column:1;grid-row:1/span 4}
+  .side{grid-column:2;grid-row:2}
+  .numbers-link{grid-column:2;grid-row:3;margin:0}
+  #numbers{grid-column:1/-1;grid-row:5;max-height:24svh;margin-top:8px}
+  .legend{gap:4px}
+  .legend-btn{min-height:28px}
+  /* keyboard focus and in-page jumps land below the squares, not under them */
+  .js-story .steps *{scroll-margin-top:calc(50svh + 24px)}
+}
+
+/* ---------- squares and legend show they can be clicked or tapped */
+.sq-hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+@media (max-width:899px){.sq-hint{font-size:12px;margin-top:6px}}
+@media (hover:hover){
+  .sq:not(.sq-empty):not(.sq-rounding):hover .tile{transform:scale(1.12);box-shadow:0 0 0 2px var(--ink)}
+}
+.tile{transition:background-color .6s,opacity .5s,filter .5s,transform .15s}
+.legend-btn{border-radius:6px;padding:2px 6px 2px 2px;margin-left:-2px}
+.legend-btn:hover,.legend-btn:focus-visible{background:var(--accent-soft)}
+.legend-btn .info{font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
+.legend-btn:hover .info{color:var(--accent)}
+
+/* ---------- reading progress, a thin bar across the top */
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;z-index:20;pointer-events:none;transform-origin:0 0;transform:scaleX(0);background:var(--accent)}
+
+/* ---------- phones: a one-line header, and a small Illinois outline beside the 22 cents */
+.cents-il{display:none}
+@media (max-width:699px){
+  .mast-top{flex-wrap:nowrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .brand{gap:8px;min-width:0}
+  .brand img{width:36px;height:36px}
+  .brand small{display:none}
+  .brand strong{font-size:clamp(15px,4.4vw,19px);white-space:nowrap}
+  nav.links{flex:none}
+  nav.links .long{display:none}
+  nav.links a{font-size:14px}
+}
+@media (max-width:899px){
+  .cents{display:flex;align-items:center;gap:14px}
+  .cents-il{display:block;height:.92em;width:auto;flex:none}
+  .cents-il .il-line{stroke-width:7;stroke-dasharray:none}
+}
+
+/* ---------- step 15: Go deeper cards above the map */
+#step-15 .breakouts-head{margin-top:0}
+#step-15 .breakouts{margin:6px 0 20px}
+
+/* ---------- Find your college: the college a search matched, and no matches */
+.finder-list .alias{display:block;font-size:13px;color:var(--muted);margin-top:-2px;padding-bottom:6px}
+.finder-list button:has(.alias){padding-top:6px}
+.finder-empty{padding:12px;font-size:15px;color:var(--muted)}
+
+/* ---------- breakout pages: the full source list is folded away */
+details.all-sources{margin-top:12px}
+details.all-sources summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media (min-width:900px){
+  .legend{gap:2px 12px}
+  .legend-btn{min-height:30px;padding-right:4px}
+  .legend-btn .info{margin-left:0}
+}
+@media (max-width:369px){.brand strong{white-space:normal;font-size:16px;line-height:1.15}}

@@ -114,6 +114,38 @@
     return el;
   }
 
+  // ------------------------------------------------------------------ other names people search for
+  // Each district's official college names, and the colleges inside the multi-college districts
+  var ALIASES = {
+    501: ["Kaskaskia College"], 502: ["College of DuPage", "COD"], 503: ["Black Hawk College"], 504: ["Triton College"],
+    505: ["Parkland College"], 506: ["Sauk Valley Community College"], 507: ["Danville Area Community College", "DACC"],
+    508: ["City Colleges of Chicago", "Harold Washington College", "Harry S Truman College", "Kennedy-King College",
+          "Malcolm X College", "Olive-Harvey College", "Richard J. Daley College", "Wilbur Wright College"],
+    509: ["Elgin Community College"], 510: ["South Suburban College"], 511: ["Rock Valley College"],
+    512: ["William Rainey Harper College", "Harper College"], 513: ["Illinois Valley Community College", "IVCC"],
+    514: ["Illinois Central College", "ICC"], 515: ["Prairie State College"], 516: ["Waubonsee Community College"],
+    517: ["Lake Land College"], 518: ["Carl Sandburg College"], 519: ["Highland Community College"],
+    520: ["Kankakee Community College"], 521: ["Rend Lake College"], 522: ["Southwestern Illinois College", "SWIC"],
+    523: ["Kishwaukee College"], 524: ["Moraine Valley Community College"], 525: ["Joliet Junior College", "JJC"],
+    526: ["Lincoln Land Community College"], 527: ["Morton College"], 528: ["McHenry County College", "MCC"],
+    529: ["Illinois Eastern Community Colleges", "Frontier Community College", "Lincoln Trail College",
+          "Olney Central College", "Wabash Valley College"],
+    530: ["John A. Logan College"], 531: ["Shawnee Community College"], 532: ["College of Lake County", "CLC"],
+    533: ["Southeastern Illinois College"], 534: ["Spoon River College"], 535: ["Oakton College", "Oakton Community College"],
+    536: ["Lewis and Clark Community College"], 537: ["Richland Community College"], 539: ["John Wood Community College"],
+    540: ["Heartland Community College"]
+  };
+  // Words that say nothing about which college, so a search ignores them
+  var SKIP = { college: 1, colleges: 1, community: 1, of: 1, the: 1, cc: 1, area: 1 };
+  function words(t) {
+    return String(t).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(function (w) { return w && !SKIP[w]; });
+  }
+  // Every word of the search must start a word in the name: "harper college", "malcolm x", "jjc"
+  function matches(q, name) {
+    var have = words(name);
+    return q.every(function (w) { return have.some(function (h) { return h.indexOf(w) === 0; }); });
+  }
+
   // ------------------------------------------------------------------ the maps
   function draw(svg, geo, names, focusable) {
     Object.keys(geo.districts).forEach(function (id) {
@@ -157,6 +189,7 @@
       if (!d.names[id]) return;
       selected = id;
       mark(id, "sel");
+      if (typeof rove === "function") rove(stateSvg.querySelector('[data-id="' + id + '"]'));
       hover(null);
       var title = d.names[id].college_name;
       var content = panelFor(id, d, PHONE.matches ? "h3" : "h4");
@@ -186,8 +219,24 @@
     });
     stateSvg.addEventListener("focusin", function (e) { if (e.target.dataset.id) hover(e.target.dataset.id); });
     stateSvg.addEventListener("focusout", function () { hover(null); });
+    // The map is one Tab stop. The arrow keys move between districts in A to Z order,
+    // Home and End go to the first and last, and Enter or Space opens one.
+    var keyOrder = Object.keys(d.names).sort(function (a, b) { return d.names[a].college_name.localeCompare(d.names[b].college_name); })
+      .map(function (id) { return stateSvg.querySelector('[data-id="' + id + '"]'); }).filter(Boolean);
+    function rove(p) {
+      keyOrder.forEach(function (x) { x.setAttribute("tabindex", x === p ? "0" : "-1"); });
+    }
+    rove(keyOrder[0]);
     stateSvg.addEventListener("keydown", function (e) {
-      if ((e.key === "Enter" || e.key === " ") && e.target.dataset.id) { e.preventDefault(); choose(e.target.dataset.id, e.target); }
+      var p = e.target.closest ? e.target.closest(".district-shape") : null;
+      if (!p) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(p.dataset.id, p); return; }
+      var i = keyOrder.indexOf(p), n = keyOrder.length, next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = keyOrder[(i + 1) % n];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = keyOrder[(i - 1 + n) % n];
+      else if (e.key === "Home") next = keyOrder[0];
+      else if (e.key === "End") next = keyOrder[n - 1];
+      if (next) { e.preventDefault(); rove(next); next.focus(); }
     });
 
     // Find your college
@@ -206,12 +255,35 @@
       list.appendChild(li);
       return b;
     });
+    var empty = document.createElement("li");
+    empty.className = "finder-empty";
+    empty.textContent = "No match. Try another spelling, or pick your district on the map.";
+    empty.hidden = true;
+    list.appendChild(empty);
+    var status = document.createElement("p");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    list.parentNode.appendChild(status);
     input.addEventListener("input", function () {
-      var q = input.value.trim().toLowerCase();
+      var q = words(input.value), shown = 0;
       finderItems.forEach(function (b) {
-        var n = d.names[b.dataset.id];
-        b.parentNode.hidden = q && (n.college_name + " " + n.short_name).toLowerCase().indexOf(q) < 0;
+        var id = b.dataset.id, n = d.names[id], note = b.querySelector(".alias");
+        if (note) b.removeChild(note);
+        var own = matches(q, n.college_name + " " + n.short_name);
+        // A college inside a district, such as Malcolm X College in City Colleges of Chicago
+        var alias = own ? null : (ALIASES[id] || []).filter(function (a) { return matches(q, a); })[0];
+        var hit = !q.length || own || !!alias;
+        b.parentNode.hidden = !hit;
+        if (hit) shown++;
+        if (alias && words(alias).join(" ") !== words(n.college_name).join(" ")) {
+          var span = document.createElement("span");
+          span.className = "alias";
+          span.textContent = alias;
+          b.appendChild(span);
+        }
       });
+      empty.hidden = shown > 0;
+      status.textContent = q.length ? (shown ? shown + (shown === 1 ? " college" : " colleges") + " found" : "No match") : "";
     });
 
     // A shared link such as #district-508 opens that district
