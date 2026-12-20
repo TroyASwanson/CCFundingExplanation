@@ -69,9 +69,11 @@ ul.source-list li{margin:0 0 8px}
 .hero-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin:16px 0 0}
 .hero-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
 .ilfig{margin:0;display:flex;flex-direction:column;align-items:center}
-.begin{margin:0 0 18px}
-.cta.begin-phone{display:none}
-@media (max-width:899px){.cta.begin-phone{display:inline-flex;margin:4px 0 16px}.ilfig .cta.begin{display:none}}
+/* "Scroll to begin": a red text command right under the step line, not a button */
+.begin{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);font-weight:800;font-size:18px;text-decoration:none}
+.begin:hover{color:#8E0E18;text-decoration:underline}
+/* the Go deeper cards also sit above the Illinois outline, same as in step 15 */
+.hero-go{width:100%;max-width:400px;margin:0 0 4px}
 .ilhead{font-size:20px;font-weight:800;margin:0 0 10px;text-align:center}
 .ilfig svg{width:100%;max-width:340px;height:auto;max-height:72vh;font-family:var(--font)}
 .il-fill{fill:var(--sq-state)}
@@ -313,15 +315,15 @@ dialog.detail::backdrop{background:rgba(23,23,26,.35)}
 
 /* ---------- step 15: the map on the left two-thirds; the right third holds the heading,
    the Go deeper cards stacked, then the chosen college's results */
-.s15 .breakouts-head{margin-top:0}
-.s15 .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
-.s15 .breakouts{gap:6px}
-.s15 .breakout{padding:4px 12px 4px 4px;gap:10px;border-width:1px;border-radius:8px}
-.s15 .breakout img{width:44px;height:44px;background:var(--ground);border-radius:6px;padding:3px}
+.s15 .breakouts-head,.hero-go .breakouts-head{margin-top:0}
+.s15 .breakouts,.hero-go .breakouts{grid-template-columns:1fr;margin:6px 0 16px}
+.s15 .breakouts,.hero-go .breakouts{gap:6px}
+.s15 .breakout,.hero-go .breakout{padding:4px 12px 4px 4px;gap:10px;border-width:1px;border-radius:8px}
+.s15 .breakout img,.hero-go .breakout img{width:44px;height:44px;background:var(--ground);border-radius:6px;padding:3px}
 /* one line: the title on the left, "New tab" on the right */
-.s15 .breakout div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.s15 .breakout strong{font-size:15px;line-height:1.2}
-.s15 .breakout em{margin:0;font-size:12px;font-weight:700;white-space:nowrap}
+.s15 .breakout div,.hero-go .breakout div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.s15 .breakout strong,.hero-go .breakout strong{font-size:15px;line-height:1.2}
+.s15 .breakout em,.hero-go .breakout em{margin:0;font-size:12px;font-weight:700;white-space:nowrap}
 .s15 .key-number{margin-top:0}
 @media (min-width:900px){
   .s15{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 32px;align-items:start}
