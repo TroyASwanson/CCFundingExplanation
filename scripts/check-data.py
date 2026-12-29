@@ -359,6 +359,7 @@ def mil(v):
 
 
 ramp_text = {
+    "base_left": f"${rb['full'] - target:.0f} million",
     "base_first": mil(base_by_year[first + 1] - rb["now"]),
     "eq_gap": mil(req["gap"]), "eq_step": mil(step_amount(req)),
     "dual_step": mil(step_amount(rdc)), "dev_step": mil(step_amount(rdv)),
