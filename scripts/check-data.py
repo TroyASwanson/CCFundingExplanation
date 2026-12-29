@@ -12,11 +12,14 @@ Checks:
   5. Every ICCB figure in data/sources.json matches what the data files say.
   6. Every figure names a source that exists, and every source has a link or is
      marked as still needed.
+  7. The funding ramp reaches its targets in the years ramp.html says, and the figures
+     in its text match data/ramp.json.
 Exits with status 1 if anything fails.
 """
 import csv
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -328,6 +331,45 @@ for s in sources["sources"]:
     if s.get("raw"):
         check(os.path.exists(os.path.join(ROOT, s["raw"])), f"sources.json: raw file {s['raw']} is missing")
 unverified = [k for k, v in history.items() if isinstance(v, dict) and v.get("verified") is False]
+
+# ---------------------------------------------------------------- 7. funding ramp (ramp.html)
+ramp = load_json("ramp.json")
+rb, req, rdc, rdv = (ramp[k] for k in ("base_operating", "equalization", "dual_credit", "developmental"))
+first = ramp["start_year"]
+check(round(ra["base_operating_appropriation"] / 1e6, 1) == rb["now"], "ramp.json: base operating differs from formula.json")
+check(round(ra["full_funding_amount"] / 1e6, 1) == rb["full"], "ramp.json: full base operating formula differs from formula.json")
+check(round(u["equalization"] / 1e6, 1) == req["now"], "ramp.json: equalization differs from formula.json")
+iccb_gap = round(ramp["goal_share"] * ef["full_equalization_grants"] / 1e6 - u["equalization"] / 1e6, 1)
+if abs(iccb_gap - req["gap"]) > 0.05:
+    notes.append(f"ramp.json uses an equalization gap of ${req['gap']} million; ICCB's FY2027 Table 15 gives ${iccb_gap} million.")
+base, target, base_by_year = rb["now"], rb["full"] * ramp["goal_share"], {}
+for y in range(first + 1, rb["target_year"] + 1):
+    steps = sum(d["gap"] / (d["target_year"] - first) for d in (req, rdc, rdv) if y <= d["target_year"])
+    base_by_year[y] = base = min(target, base + ramp["annual_increase"] - steps)
+check(abs(base - target) < 0.01, "ramp.json: base operating does not reach its target by its target year")
+check(base_by_year[rb["target_year"] - 1] < target - 0.01, "ramp.json: base operating reaches its target before its target year")
+
+
+def step_amount(d):
+    return d["gap"] / (d["target_year"] - first)
+
+
+def mil(v):
+    return f"${v:.1f} million"
+
+
+ramp_text = {
+    "base_first": mil(base_by_year[first + 1] - rb["now"]),
+    "eq_gap": mil(req["gap"]), "eq_step": mil(step_amount(req)),
+    "dual_step": mil(step_amount(rdc)), "dev_step": mil(step_amount(rdv)),
+    "total_gain": f"${target - rb['now'] + req['gap'] + rdc['gap'] + rdv['gap']:.0f} million",
+}
+with open(os.path.join(ROOT, "ramp.html"), encoding="utf-8") as fh:
+    ramp_figs = re.findall(r'data-fig="([^"]+)">([^<]*)<', fh.read())
+check(len(ramp_figs) > 0, "ramp.html: no data-fig figures found")
+for key, shown in ramp_figs:
+    want = f"{base_by_year[int(key[6:])] / rb['full'] * 100:.0f}¢" if key.startswith("cents_") else ramp_text.get(key)
+    check(shown == want, f"ramp.html: {key} says {shown}, ramp.json gives {want}")
 
 # ---------------------------------------------------------------- report
 print(f"Checked {len(revenue)} districts, {len(sources['figures'])} figures, {len(sources['sources'])} sources.")

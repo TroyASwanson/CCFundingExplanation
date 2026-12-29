@@ -1,0 +1,95 @@
+/* The funding ramp page, ramp.html. Loaded after site.css. */
+:root{color-scheme:light;--base:#009E73;--eq:#0072B2;--dual:#D55E00;--dev:#7A4FA3;--inc:#E69F00}
+.back{font-weight:700;font-size:15px;display:inline-flex;min-height:44px;align-items:center}
+.hero{padding:16px 0 36px}
+.fromto{display:flex;align-items:center;gap:.16em;font-size:clamp(68px,11vw,136px);font-weight:800;line-height:1;letter-spacing:-.04em;margin:6px 0 14px}
+.fromto b{color:var(--accent)}.fromto svg{width:.55em;height:.4em;flex:none}
+nav.links a{gap:.3em}
+.chapters{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}
+.chapters a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;font-weight:700;text-decoration:none}
+.chapters a:hover{border-color:var(--accent)}
+.ilfig svg{max-height:66vh}
+.goal-line{stroke:var(--accent);stroke-width:4}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.goal-t{fill:var(--accent);font-weight:800;font-size:24px}
+
+.stage .panel{padding:16px 20px}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.outline{height:min(calc(100vh - 170px),640px);width:auto;display:block;font-family:var(--font)}
+.lay{cursor:pointer;transition:opacity .4s}
+.lay.off{opacity:.16}
+.outline text{pointer-events:none}
+.big-t{font-size:46px;font-weight:800;fill:var(--ink)}
+.side section[hidden]{display:none}
+.yr{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+.yr strong{font-size:48px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.yr span{font-size:16px;font-weight:600}
+.meters{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.meter{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:7px 8px;margin:0 -8px;cursor:pointer;transition:opacity .4s}
+.meter:hover{background:var(--accent-soft)}
+.meter.off{color:var(--muted)}.meter.off .bar{opacity:.35}.meter.off .mtop{font-weight:600}
+.mtop{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+.mtop i{font-style:normal;font-weight:700}
+.bar{display:block;height:12px;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,#fff);margin:5px 0 3px;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--c);border-radius:0 4px 4px 0;transition:width .5s}
+.msub{font-size:13px;color:var(--muted)}
+.split{margin:14px 0 0}
+.split p,.lab{font-size:14px;font-weight:700;margin:0 0 5px}
+.seg{display:flex;gap:2px;height:30px}
+.seg span{background:var(--c);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;overflow:hidden;white-space:nowrap;border-radius:3px;transition:flex-grow .5s}
+.time{display:flex;align-items:center;gap:10px;margin:14px 0 0}
+.time input{flex:1;min-width:0;min-height:44px;accent-color:var(--accent);margin:0}
+.time .btn{padding:0 14px}
+#seg span:nth-child(odd){color:var(--ink)}
+.thirds .seg{height:44px;margin:0 0 4px}
+.thirds .seg span{font-size:15px;color:var(--ink)}
+.thirds .lab{margin-top:16px}
+.facts{margin:0;display:grid;gap:18px}
+.facts dt{font-size:36px;font-weight:800;line-height:1.05}
+.facts dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+.pick label{display:block;font-weight:700;margin:0 0 6px}
+.pick select{width:100%;min-height:44px;font:16px var(--font);border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:0 10px}
+.floor-n{font-size:44px;font-weight:800;line-height:1.05;margin:16px 0 0}
+.incbox{border:2px dashed var(--inc);border-radius:12px;padding:16px;background:#FFF9EC}
+.incbox b{display:block;font-size:34px;line-height:1.1}
+.plus{font-size:17px;font-weight:800;margin:12px 0}
+.three{margin:14px 0 0}
+.three dt{font-weight:800;margin:12px 0 0}
+.three dd{margin:2px 0 0}
+.tag{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.step.on{border-color:var(--ink)}
+.js-story #fy2041{margin-top:85vh}
+.after{padding-top:24px}
+.after h2{font-size:24px;margin:0 0 8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.acts .btn{display:inline-flex;align-items:center;text-decoration:none}
+table.figures td.n,table.figures th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.draft{font-size:14px;color:var(--muted);border:1.5px dashed #9A9592;border-radius:8px;padding:8px 12px;margin:12px 0 0}
+.phone-only{display:none}
+@media (max-width:1099px){.duo{gap:18px}.outline{height:min(calc(100vh - 170px),520px)}.meter{font-size:14px}}
+@media (max-width:899px){
+  html{scroll-padding-top:calc(52svh + 12px)}
+  .stage{height:100svh}
+  .stage .panel{display:block;padding:8px 12px;height:50svh;overflow:hidden}
+  .stage .ptitle{font-size:15px;margin:0}
+  .stage .psub{display:block;font-size:12px;line-height:1.3;margin:0 0 6px}
+  .duo{gap:12px;align-items:start}.duo .side{grid-column:2;grid-row:1}.duo .outline{grid-column:1;grid-row:1}
+  .outline{height:calc(50svh - 122px)}
+  [data-view=climb] .outline{height:calc(50svh - 122px)}
+  body:not([data-view=climb]) .outline{height:calc(50svh - 74px)}
+  .side{max-height:calc(50svh - 66px)}
+  .split{display:none}
+  .yr{margin:0 0 2px;gap:0 8px}.yr strong{font-size:26px}.yr span{font-size:12px}
+  .meter{padding:2px 8px;min-height:36px}.mtop{font-size:12px;line-height:1.25}.mtop i{white-space:nowrap}.bar{height:8px;margin:2px 0 0}.msub{display:none}
+  .meters{gap:1px}
+  .time{margin:0;position:absolute;left:12px;right:12px;bottom:4px}
+  .thirds .seg{height:30px}.thirds .seg span{font-size:12px}.thirds .lab{margin-top:8px;font-size:12px}.thirds .msub{display:block;font-size:12px}
+  .facts{gap:8px}.facts dt{font-size:22px}.facts dd{font-size:13px;line-height:1.3}
+  .floor-n{font-size:21px;margin-top:8px}.pick .note{font-size:12px;margin:4px 0}.pick label{font-size:13px}
+  .incbox{padding:8px 10px;font-size:13px}.incbox b{font-size:22px}.plus{font-size:13px;margin:6px 0}
+  .phone-only{display:inline}.wide{display:none}
+  .js-story .step{scroll-margin-top:calc(50svh + 16px)}
+}
+
+/* without JavaScript the cards read as a plain page */
+.js .no-js{display:none}

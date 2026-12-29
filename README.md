@@ -11,8 +11,10 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `index.html` | The page text and structure, readable without JavaScript |
 | `formula.html` | Breakout page from step 15: a rose chart of what the FY2027 formula recommends for each district and what it actually gets, with enrollment |
 | `districts.html` | Breakout page from step 15: the district map on its own page, with a college-by-college table |
+| `ramp.html` | Breakout page from step 1: the proposed funding ramp (Community College Funding Adequacy Act), with the climb to 80 cents year by year |
 | `css/site.css` | Dashboard colours, type and layout |
 | `css/breakouts.css` | Styles for the two breakout pages and the step 15 links to them |
+| `css/ramp.css` | Styles for `ramp.html` |
 | `js/squares.js` | The 100 squares, their icons and how they move |
 | `js/story.js` | The 22¢ opening, the scroll steps, square labels and Show the numbers |
 | `js/panels.js` | The More detail panels |
@@ -20,6 +22,7 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `js/sources.js` | Builds the Sources section from `data/sources.json` |
 | `js/rose.js` | The rose chart, pop-up, detail panel and table on `formula.html` |
 | `js/district-table.js` | The college-by-college table on `districts.html` |
+| `js/ramp.js` | The filling Illinois outline, year slider and college picker on `ramp.html` |
 | `data/revenue.csv` | Operating revenue by source, each district and the state total (Table IV-11, FY2025) |
 | `data/state-grants.csv` | State grants by type, each district and the total (Table IV-7, FY2025) |
 | `data/tuition.csv` | Tuition and fees per credit hour and per capita cost (Table IV-8, FY2025) |
@@ -29,6 +32,7 @@ Revenue figures are FY2025 audited operating revenue (ICCB Data Book Table IV-11
 | `data/districts.csv` | District numbers with short and full college names |
 | `data/formula.json` | FY2027 formula figures, typed in from the Technical Appendix PDF |
 | `data/formula-districts.csv` | FY2027 formula by district: funded credit hours (Table 12) times the full Table 6 rates, base operating allocations (Table 13), full and paid equalization (Table 15). Typed in from the Technical Appendix PDF |
+| `data/ramp.json` | Inputs for the funding ramp page, from the November 5, 2026 proposal. The page works out every year from these |
 | `data/history.json` | 2002 to 2023 comparison figures from the Partnership for College Completion and other reports |
 | `data/sources.json` | Every figure on the page with its source, table, year and link |
 | `data/districts-geo.json` | District outlines as SVG paths, from the Community College Shortfall Map |
@@ -66,6 +70,12 @@ To move the page to a new data year by hand:
 6. Open a pull request. The same check runs automatically on every pull request.
 
 The squares round each source's share to whole squares and give any leftover square to the source with the largest remainder, so they always add up to exactly 100.
+
+## Updating the funding ramp page
+
+The dollar amounts come from `data/ramp.json`. Change a number there, run `python3 scripts/check-data.py`, and update the text in `ramp.html` that it lists. The drawing, the meters and the year-by-year table follow the file by themselves.
+
+Once the bill is on the state website, replace the two notes marked `class="draft"` in `ramp.html` with a link to its full text, and check the summaries against the filed version.
 
 ## Credits
 
