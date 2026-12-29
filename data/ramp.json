@@ -1,0 +1,13 @@
+{
+  "_about": "Figures for ramp.html, the funding ramp page. Amounts are in millions of dollars. Only the inputs are here: js/ramp.js works out every year of the climb, and scripts/check-data.py works out the same numbers and fails if the text in ramp.html does not match.",
+  "_open": "Equalization gap. The November 5, 2026 proposal says about 60.4. ICCB's FY2027 Technical Appendix, Table 15, gives 59.1 (80% of $179.9 million, less the $84.9 million budgeted). To switch, change equalization.gap to 59.1, run scripts/check-data.py, and update the text in ramp.html that it lists.",
+  "source": "Reaching 80% Community College Funding, Cook County College Teachers Union, November 5, 2026",
+  "start_year": 2027,
+  "annual_increase": 50,
+  "goal_share": 0.8,
+  "base_operating": { "now": 214.5, "full": 987.2, "target_year": 2041 },
+  "equalization": { "now": 84.9, "gap": 60.4, "target_year": 2032 },
+  "dual_credit": { "now": 3.2, "gap": 30.0, "target_year": 2032 },
+  "developmental": { "now": 1.0, "gap": 16.4, "target_year": 2031 },
+  "tuition_incentive": { "full": 13.1, "first_year": 2.6, "target_year": 2032, "_note": "Funded on top of the ramp, so it is not in the outline." }
+}

@@ -39,3 +39,17 @@ Only Chromium is available in the test machine, so Firefox and Safari engines we
 - [ ] Windows, NVDA with Chrome or Firefox: the same reading run, and the map with the keyboard
 - [ ] Firefox and Edge on a computer: scroll the story and open a district
 - [ ] Mac, Safari: scroll the story and open a district
+
+## Funding ramp page (`ramp.html`), 28 December 2026
+
+Run on a local copy, in Chromium only.
+
+| Check | Result |
+|---|---|
+| Accessibility (axe-core), 1366×768 and 390×844, at 8 points down the page | Low contrast on faded meters and bar labels fixed, then 0 problems |
+| Screen sizes 320, 390, 820 and 1366 wide | No sideways scrolling, no errors |
+| Scrolling, year slider, college picker, More detail panels | Work |
+| No JavaScript | All 15 steps read as text. The year-by-year table needs JavaScript |
+| Data (`scripts/check-data.py`) | All checks pass, including the dollar figures that come from `data/ramp.json` |
+
+- [ ] iPhone, Safari and Android, Chrome: scroll the climb, drag the year slider, pick a college
