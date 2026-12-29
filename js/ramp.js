@@ -28,7 +28,7 @@ for (let y=FIRST+1; y<=LAST; y++) {
 const cents = y => Math.round(Y[y].v[3]/B.full*100), m = v => "$"+(v<100?v.toFixed(1):Math.round(v))+"M", mil = v => "$"+v.toFixed(1)+" million";
 
 // Figures in the text that follow data/ramp.json (scripts/check-data.py checks the same ones)
-const FIG = {base_first:mil(Y[FIRST+1].add[3]), eq_gap:mil(E.gap), eq_step:mil(Y[FIRST+1].add[2]), dual_step:mil(Y[FIRST+1].add[1]), dev_step:mil(Y[FIRST+1].add[0]),
+const FIG = {base_left:"$"+Math.round(B.full*(1-G80))+" million", base_first:mil(Y[FIRST+1].add[3]), eq_gap:mil(E.gap), eq_step:mil(Y[FIRST+1].add[2]), dual_step:mil(Y[FIRST+1].add[1]), dev_step:mil(Y[FIRST+1].add[0]),
   total_gain:"$"+Math.round(GOAL-sum(Y[FIRST].v))+" million"};
 document.querySelectorAll("[data-fig]").forEach(el => { const k=el.dataset.fig; el.textContent = k.startsWith("cents_") ? cents(+k.slice(6))+"¢" : FIG[k]; });
 document.documentElement.classList.add("js-story");
@@ -66,8 +66,8 @@ function setYear(y){ year=y; meters(y); const d=Y[y];
   const t=sum(d.add); $("split").style.visibility = y===FIRST?"hidden":"visible";
   $("splitt").textContent=`Where this year’s new $${Math.round(t)} million goes`;
   [...$("seg").children].forEach((s,j)=>{ const a=d.add[3-j]; s.style.flexGrow=a; s.style.display=a<.05?"none":""; s.textContent=a>5?"$"+(a%1<.05?a.toFixed(0):a.toFixed(1))+"M":""; });
-  go([...d.v,0,0,0,0,FULL,GOAL]); $("cents").textContent=cents(y)+"¢";
-  $("desc").textContent=`FY${y}: base operating at ${cents(y)} cents on the dollar. The four grants total ${m(sum(d.v))} of a ${m(GOAL)} goal.`; }
+  go([...d.v,0,0,0,0,FULL,GOAL]); $("cents").textContent=cents(y)+"¢"; $("left").style.display = y===LAST?"":"none";
+  $("desc").textContent=`FY${y}: base operating at ${cents(y)} cents on the dollar. The four grants total ${m(sum(d.v))} of a ${m(GOAL)} goal.${y===LAST?" The part above the goal line is still unfunded.":""}`; }
 
 const T = {
   base:["Base operating grants, FY"+FIRST,"The whole outline is the full formula: $"+Math.round(B.full)+" million"],
@@ -81,7 +81,7 @@ function show(el){ const v=el.dataset.view, side=el.dataset.side, p=el.dataset.p
   $("yrbox").hidden=$("split").hidden=$("time").hidden=v!=="climb";
   P.forEach((q,i)=>{ const off=v==="pieces"&&p!==q.k&&p!=="none" || v==="floor"&&i<2; rects[i].forEach(r=>r.classList.toggle("off",off)); $("m-"+q.k).classList.toggle("off",v==="pieces"&&p!==q.k); });
   $("gl").style.display = v==="base"||v==="floor"?"none":""; $("glt").textContent = v==="goal"?"Goal: 80¢":v==="base"||v==="floor"?"":"Goal";
-  $("cents").textContent="";
+  $("cents").textContent=""; $("left").style.display="none";
   if(v==="base"||v==="goal"){ go([0,0,0,B.now,0,0,0,0,B.full,B.full*G80]); $("cents").textContent="22¢"; $("desc").textContent="Illinois outline filled to 22 percent."+(v==="goal"?" A goal line sits at 80 percent.":""); }
   if(v==="pieces"){ meters(FIRST); go([...P.map(q=>q.now),...P.map(q=>q.target-q.now),FULL,GOAL]); $("desc").textContent="Illinois outline filled to the goal line in four colored layers: "+P.map(q=>`${q.name} ${m(q.now)} today, ${m(q.target)} at target`).join("; ")+"."; }
   if(v==="floor"){ go([...Y[FIRST].v,0,0,0,0,FULL,GOAL]); $("desc").textContent="Illinois outline filled to the FY"+FIRST+" level."; }
